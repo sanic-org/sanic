@@ -541,7 +541,7 @@ In order to run Sanic application with Gunicorn, you need to use it with the ada
 gunicorn myapp:app --bind 0.0.0.0:1337 --worker-class uvicorn.workers.UvicornWorker
 ```
 
-See the [Gunicorn Docs](http://docs.gunicorn.org/en/latest/settings.html#max-requests) for more information.
+See the [Gunicorn Docs](https://gunicorn.org/reference/settings/#max_requests) for more information.
 
 
 .. warning:: 

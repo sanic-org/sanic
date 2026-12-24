@@ -27,10 +27,18 @@ def test_loaded_module_from_file_location_name():
         str(Path(__file__).parent / "static" / "app_test_config.py")
     )
 
-    name = module.__name__
-    if "C:\\" in name:
-        name = name.split("\\")[-1]
-    assert name == "app_test_config"
+    assert module.__name__ == "app_test_config"
+
+
+def test_load_config_from_relative_path(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.chdir(Path(__file__).parent)
+    location = Path("static") / "app_test_config.py"
+    module = load_module_from_file_location(str(location))
+
+    assert module.__name__ == "app_test_config"
+    assert module.TEST_SETTING_VALUE == 1
 
 
 def test_load_module_from_file_location_with_non_existing_env_variable():

@@ -674,3 +674,59 @@ async def test_asgi_url_decoding(app):
 
     _, response = await app.asgi_client.get("/dir/some%F0%9F%98%80path")
     assert response.text == "some😀path"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "extensions, headers, status, body",
+    [
+        ({"http.response.pathsend": {}}, [], 200, None),
+        ({}, [], 200, b"hello"),
+        (
+            {"http.response.pathsend": {}},
+            [(b"range", b"bytes=2-4")],
+            206,
+            b"llo",
+        ),
+    ],
+)
+async def test_static_pathsend(
+    app,
+    tmp_path,
+    message_stack,
+    receive,
+    send,
+    extensions,
+    headers,
+    status,
+    body,
+):
+    location = tmp_path / "test.txt"
+    location.write_bytes(b"hello")
+    app.static("/file", location, stream_large_files=1, use_content_range=True)
+    app.asgi = True
+    await app._startup()
+    scope = {
+        "type": "http",
+        "http_version": "1.1",
+        "method": "GET",
+        "raw_path": b"/file",
+        "query_string": b"",
+        "headers": headers,
+        "extensions": extensions,
+    }
+    message_stack.append({"type": "http.request"})
+    await app(scope, receive, send)
+
+    start = message_stack.popleft()
+    assert start["type"] == "http.response.start"
+    assert start["status"] == status
+    if body is None:
+        assert Headers(start["headers"])["content-length"] == "5"
+        assert list(message_stack) == [
+            {"type": "http.response.pathsend", "path": str(location)}
+        ]
+    else:
+        assert all(m["type"] == "http.response.body" for m in message_stack)
+        assert b"".join(m["body"] for m in message_stack) == body
+        assert not message_stack[-1]["more_body"]

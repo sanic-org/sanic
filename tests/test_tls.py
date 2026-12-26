@@ -115,8 +115,11 @@ def replace_server_name(hostname):
         server_hostname=None,
         session=None,
     ):
+        # uvloop calls wrap_bio for the server side too, which rejects a name
+        if not server_side:
+            server_hostname = hostname
         return orig_wrap_bio(
-            self, incoming, outgoing, server_side, hostname, session
+            self, incoming, outgoing, server_side, server_hostname, session
         )
 
     orig_wrap_bio, ssl.SSLContext.wrap_bio = (

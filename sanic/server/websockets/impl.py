@@ -426,46 +426,50 @@ class WebsocketImplProtocol:
         except BaseException:
             websockets_logger.exception("Error closing websocket connection")
         finally:
-            # Does this still exist?
-            if self.keepalive_ping_task:
-                self.keepalive_ping_task.cancel()
-                self.keepalive_ping_task = None
-            # The try/finally ensures that the transport never remains open,
-            # even if this coroutine is cancelled (for example).
-            if (not self.io_proto) or (not self.io_proto.transport):
-                # we were never open, or done. Can't do any finalization.
+            await self._finish_close()
+
+    async def _finish_close(self) -> None:
+        # The cleanup that always runs at the end of auto_close_connection.
+        # It is its own method so that it can return early: a return
+        # inside a finally block is a SyntaxWarning on Python 3.14 (PEP
+        # 765) and would swallow any exception still in flight.
+        # Does this still exist?
+        if self.keepalive_ping_task:
+            self.keepalive_ping_task.cancel()
+            self.keepalive_ping_task = None
+        # The try/finally ensures that the transport never remains open,
+        # even if this coroutine is cancelled (for example).
+        if (not self.io_proto) or (not self.io_proto.transport):
+            # we were never open, or done. Can't do any finalization.
+            return
+        elif (
+            self.connection_lost_waiter and self.connection_lost_waiter.done()
+        ):
+            # connection confirmed closed already, proceed to abort waiter
+            ...
+        elif self.io_proto.transport.is_closing():
+            # Connection is already closing (due to half-close above)
+            # proceed to abort waiter
+            ...
+        else:
+            self.io_proto.transport.close()
+        if not self.connection_lost_waiter:
+            # Our connection monitor task isn't running.
+            try:
+                await asyncio.sleep(self.close_timeout)
+            except asyncio.CancelledError:
+                ...
+            if self.io_proto and self.io_proto.transport:
+                self.io_proto.transport.abort()
+        else:
+            if await self.wait_for_connection_lost(timeout=self.close_timeout):
+                # Connection aborted before the timeout expired.
                 return
-            elif (
-                self.connection_lost_waiter
-                and self.connection_lost_waiter.done()
-            ):
-                # connection confirmed closed already, proceed to abort waiter
-                ...
-            elif self.io_proto.transport.is_closing():
-                # Connection is already closing (due to half-close above)
-                # proceed to abort waiter
-                ...
-            else:
-                self.io_proto.transport.close()
-            if not self.connection_lost_waiter:
-                # Our connection monitor task isn't running.
-                try:
-                    await asyncio.sleep(self.close_timeout)
-                except asyncio.CancelledError:
-                    ...
-                if self.io_proto and self.io_proto.transport:
-                    self.io_proto.transport.abort()
-            else:
-                if await self.wait_for_connection_lost(
-                    timeout=self.close_timeout
-                ):
-                    # Connection aborted before the timeout expired.
-                    return
-                websockets_logger.warning(
-                    "Timeout waiting for TCP connection to close. Aborting"
-                )
-                if self.io_proto and self.io_proto.transport:
-                    self.io_proto.transport.abort()
+            websockets_logger.warning(
+                "Timeout waiting for TCP connection to close. Aborting"
+            )
+            if self.io_proto and self.io_proto.transport:
+                self.io_proto.transport.abort()
 
     def abort_pings(self) -> None:
         """

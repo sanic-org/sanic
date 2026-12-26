@@ -143,7 +143,7 @@ tests_require = [
     "mypy",
     "docutils",
     "pygments",
-    "uvicorn",
+    "uvicorn<0.50",
     "slotscheck>=0.8.0,<1",
     types_ujson,
 ]
@@ -187,7 +187,7 @@ extras_require = {
     "docs": docs_require,
     "all": all_require,
     "ext": ["sanic-ext"],
-    "http3": ["aioquic"],
+    "http3": ["aioquic<1.7"],
 }
 
 setup_kwargs["install_requires"] = requirements

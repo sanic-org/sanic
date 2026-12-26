@@ -374,6 +374,13 @@ async def file_stream(
         status = 206
 
     async def _streaming_fn(response):
+        from sanic.asgi import ASGIApp
+
+        stream = response.request.stream
+        if not _range and isinstance(stream, ASGIApp):
+            if await stream.send_file(location):
+                return
+
         async with await open_async(location, mode="rb") as f:
             if _range:
                 await f.seek(_range.start)

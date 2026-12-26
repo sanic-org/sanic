@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import warnings
 
+from os import path
+from pathlib import PurePath
 from typing import TYPE_CHECKING
 
-from sanic.compat import Header
+from sanic.compat import Header, stat_async
 from sanic.exceptions import BadRequest, ServerError
 from sanic.helpers import Default
 from sanic.http import Stage
@@ -218,6 +220,39 @@ class ASGIApp:
         response.stream, self.response = self, response
         return response
 
+    async def _send_start(self, response: BaseHTTPResponse) -> None:
+        await self.transport.send(
+            {
+                "type": "http.response.start",
+                "status": response.status,
+                "headers": response.processed_headers,
+            }
+        )
+
+    async def send_file(self, location: str | PurePath) -> bool:
+        """Send a complete file if the server supports ASGI pathsend."""
+        response = self.response
+        extensions = self.transport.scope.get("extensions", {})
+        if (
+            "http.response.pathsend" not in extensions
+            or self.request.method == "HEAD"
+            or self.stage is not Stage.HANDLER
+            or not response
+            or response.status != 200
+            or response.body
+        ):
+            return False
+
+        if "content-length" not in response.headers:
+            stat = await stat_async(location)
+            response.headers["content-length"] = str(stat.st_size)
+        await self._send_start(response)
+        self.stage = Stage.IDLE
+        await self.transport.send(
+            {"type": "http.response.pathsend", "path": path.abspath(location)}
+        )
+        return True
+
     async def send(self, data, end_stream):
         if self.stage is Stage.IDLE:
             if not end_stream or data:
@@ -228,13 +263,7 @@ class ASGIApp:
                 )
             return
         if self.response and self.stage is Stage.HANDLER:
-            await self.transport.send(
-                {
-                    "type": "http.response.start",
-                    "status": self.response.status,
-                    "headers": self.response.processed_headers,
-                }
-            )
+            await self._send_start(self.response)
             response_body = getattr(self.response, "body", None)
             if response_body:
                 data = response_body + data if data else response_body

@@ -935,6 +935,25 @@ def test_file_validating_invalid_header(
     assert response.body == get_file_content(static_file_directory, file_name)
 
 
+@pytest.mark.asyncio
+async def test_file_last_modified_at_epoch():
+    stamp = "Thu, 01 Jan 1970 00:00:00 GMT"
+    response = await file(__file__, last_modified=0)
+    assert response.headers["Last-Modified"] == stamp
+
+    headers = Header({"If-Modified-Since": stamp})
+    cached = await file(
+        __file__,
+        last_modified=0,
+        request_headers=headers,
+        validate_when_requested=True,
+    )
+    assert cached.status == 304
+
+    uncached = await file(__file__, last_modified=None)
+    assert "Last-Modified" not in uncached.headers
+
+
 @pytest.mark.parametrize(
     "file_name", ["test.file", "decode me.txt", "python.png"]
 )

@@ -244,14 +244,14 @@ async def file(
     if (
         validate_when_requested
         and request_headers is not None
-        and last_modified
+        and last_modified is not None
     ):
         response = await validate_file(request_headers, last_modified)
         if response:
             return response
 
     headers = headers or {}
-    if last_modified:
+    if last_modified is not None:
         headers.setdefault(
             "Last-Modified", formatdate(last_modified, usegmt=True)
         )

@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from http.cookies import SimpleCookie
 from unittest.mock import Mock
 
@@ -256,6 +256,21 @@ def test_cookie_expires(app: Sanic, expires: timedelta):
     assert response.status == 200
     assert response.cookies["test"] == "pass"
     assert cookie_expires == expires_time
+
+
+@pytest.mark.parametrize(
+    "expires",
+    [
+        datetime(2030, 1, 2, 2, 30, tzinfo=timezone(timedelta(hours=8))),
+        datetime(2030, 1, 1, 13, 30, tzinfo=timezone(timedelta(hours=-5))),
+        datetime(2030, 1, 1, 18, 30, tzinfo=timezone.utc),
+        datetime(2030, 1, 1, 18, 30),
+    ],
+)
+def test_cookie_expires_gmt(expires: datetime) -> None:
+    cookie = Cookie("test", "value", expires=expires)
+
+    assert "expires=Tue, 01-Jan-2030 18:30:00 GMT" in str(cookie)
 
 
 @pytest.mark.parametrize("expires", ["Fri, 21-Dec-2018 15:30:00 GMT"])

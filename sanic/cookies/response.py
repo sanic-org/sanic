@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 import string
 
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Literal, cast
 
 from sanic.exceptions import ServerError
@@ -464,6 +464,8 @@ class Cookie:
                     except TypeError:
                         output.append("{}={}".format(self._keys[key], value))
                 elif key == "expires":
+                    if value.utcoffset() is not None:
+                        value = value.astimezone(timezone.utc)
                     output.append(
                         "%s=%s"
                         % (

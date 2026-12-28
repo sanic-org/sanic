@@ -38,7 +38,7 @@ from typing import (
     cast,
     overload,
 )
-from urllib.parse import urlencode, urlunparse
+from urllib.parse import quote, urlencode, urlunparse
 
 from sanic_routing.exceptions import FinalizationError, NotFound
 from sanic_routing.route import Route
@@ -1118,9 +1118,15 @@ class Sanic(
                         )
                     raise URLBuildError(msg)
 
-            # replace the parameter in the URL with the supplied value
+            # Replace the parameter in the URL with the supplied value,
+            # percent-encoding characters that cannot appear literally in
+            # a path segment (e.g. "#", "?", "%" and spaces) so that the
+            # value cannot swallow the query string or fragment. Valid
+            # path characters, including "/" for parameters whose pattern
+            # allows it, are left as-is.
+            encoded_param = quote(supplied_param, safe="/:@!$&'()*+,;=")
             replacement_regex = f"(<{param_info.name}.*?>)"
-            out = re.sub(replacement_regex, supplied_param, out)
+            out = re.sub(replacement_regex, lambda _: encoded_param, out)
 
         # parse the remainder of the keyword arguments into a querystring
         query_string = urlencode(kwargs, doseq=True) if kwargs else ""

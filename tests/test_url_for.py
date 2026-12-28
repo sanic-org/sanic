@@ -100,3 +100,31 @@ def test_trailing_slash_url_for(app, path, strict, expected):
 
     url = app.url_for("handler")
     assert url == expected
+
+
+@pytest.mark.parametrize(
+    "label,expected",
+    (
+        ("C# guide", "/catalog/C%23%20guide?page=2#details"),
+        ("Why?", "/catalog/Why%3F?page=2"),
+        ("a b", "/catalog/a%20b?page=2"),
+        ("100%", "/catalog/100%25?page=2"),
+        (r"\1", "/catalog/%5C1?page=2"),
+        ("café", "/catalog/caf%C3%A9?page=2"),
+    ),
+)
+def test_url_for_escapes_route_parameters(app, label, expected):
+    @app.get("/catalog/<label:str>", name="item", unquote=True)
+    async def item(request, label): ...
+
+    kwargs = {"label": label, "page": 2}
+    if label == "C# guide":
+        kwargs["_anchor"] = "details"
+    assert app.url_for("item", **kwargs) == expected
+
+
+def test_url_for_escapes_path_parameter_segments(app):
+    @app.get("/files/<path:path>", name="file")
+    async def file(request, path): ...
+
+    assert app.url_for("file", path="a b/c#d.txt") == "/files/a%20b/c%23d.txt"

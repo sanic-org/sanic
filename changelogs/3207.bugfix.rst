@@ -1,0 +1,1 @@
+Fix ``url_for`` inserting route parameter values into the URL without percent-encoding, so values containing characters such as ``#``, ``?``, ``%`` or spaces broke the generated URL.

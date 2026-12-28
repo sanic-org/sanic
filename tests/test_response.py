@@ -762,6 +762,23 @@ async def test_send_response_after_eof_should_fail_asgi(
         assert message_in_records(caplog.records, error_msg2)
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "max_age, seconds", [(10, 10), (10.0, 10), (10.75, 10), (0.75, 0), (-1, 0)]
+)
+async def test_file_max_age_whole_seconds(
+    monkeypatch: pytest.MonkeyPatch, max_age: float, seconds: int
+) -> None:
+    now = 1_700_000_000.5
+    monkeypatch.setattr("sanic.response.convenience.time", lambda: now)
+    response = await file(__file__, max_age=max_age)
+
+    assert response.headers["cache-control"] == f"public, max-age={seconds}"
+    assert response.headers["expires"] == formatdate(
+        now + seconds, usegmt=True
+    )
+
+
 @pytest.mark.parametrize(
     "file_name", ["test.file", "decode me.txt", "python.png"]
 )

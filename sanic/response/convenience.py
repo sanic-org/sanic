@@ -264,6 +264,7 @@ async def file(
     if no_store:
         cache_control = "no-store"
     elif max_age:
+        max_age = max(0, int(max_age))
         cache_control = f"public, max-age={max_age}"
         headers.setdefault(
             "expires",

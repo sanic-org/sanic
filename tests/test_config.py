@@ -474,6 +474,15 @@ def test_config_set_methods(app: Sanic, monkeypatch: MonkeyPatch):
     post_set.assert_called_once_with("FOO", 10)
 
 
+def test_config_update_kwargs_take_precedence(app: Sanic):
+    # Like dict.update(), keyword arguments win over positional mappings.
+    app.config.update({"FOO": 1}, FOO=2)
+    assert app.config.FOO == 2
+
+    app.config.update({"FOO": 1}, {"FOO": 2}, FOO=3)
+    assert app.config.FOO == 3
+
+
 def test_negative_proxy_count(app: Sanic):
     app.config.PROXIES_COUNT = -1
 

@@ -251,7 +251,10 @@ class Config(dict, metaclass=DescriptorMeta):
             )
             ```
         """
-        kwargs.update({k: v for item in other for k, v in dict(item).items()})
+        kwargs = {
+            **{k: v for item in other for k, v in dict(item).items()},
+            **kwargs,
+        }
         setters: dict[str, Any] = {
             k: kwargs.pop(k)
             for k in {**kwargs}.keys()

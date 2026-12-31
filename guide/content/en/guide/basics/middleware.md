@@ -180,7 +180,9 @@ Middleware can modify the request or response parameter it is given, _as long as
 
 ## Order of execution
 
-Request middleware is executed in the order declared. Response middleware is executed in **reverse order**.
+When middleware has the same priority, request middleware runs in declaration order and response middleware runs in **reverse declaration order**.
+
+For a route in a blueprint, Sanic orders the middleware from the application and the matching blueprint together. If a blueprint request middleware is declared before an app request middleware with the same priority, the blueprint middleware runs first, even if the blueprint is registered on the app later.
 
 Given the following setup, we should expect to see this in the console.
 
@@ -224,7 +226,7 @@ Given the following setup, we should expect to see this in the console.
 
 .. column::
 
-    You can modify the order of execution of middleware by assigning it a higher priority. This happens inside of the middleware definition. The higher the value, the earlier it will execute relative to other middleware. The default priority for middleware is `0`.
+    Set `priority` on a middleware decorator to change its position. The default priority is `0`. Higher-priority request middleware runs earlier, and higher-priority response middleware runs later. To have application middleware wrap a blueprint's middleware, give the application's request and response middleware higher priorities than the blueprint's.
 
 .. column::
 

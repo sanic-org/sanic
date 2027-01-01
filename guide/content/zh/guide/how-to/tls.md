@@ -129,7 +129,7 @@ app.run(host="0.0.0.0", port=8443, ssl=ssl)
 - `.cert` - 当前活动证书的 cert 信息和 dict 字段
 - `.server_name` - 客户端发送的SNI (str, 可能为空)
 
-请注意，所有的`conn_info`字段都是在连接上，在连接中可能会有许多请求。 如果代理人在您的服务器面前使用，那么这些请求可能来自不同的用户。
+请注意，所有的`conn_info`字段都是在连接上，在连接中可能会有许多请求。如果代理人在您的服务器面前使用，那么这些请求可能来自不同的用户。
 
 ## 将 HTTP 重定向到 HTTPS，证书请求仍然在 HTTP 上
 
@@ -151,7 +151,7 @@ def redirect_everything_else(request, exception):
     return response.text("Bad Request. Please use HTTPS!", status=400)
 ```
 
-最好是将此设置为一个系统单元，从您的 HTTPS 服务器中分离出来。 您可能需要在最初请求您的证书时运行 HTTP，同时您还不能运行 HTTPS 服务器。 IPv4和IPv6开始：
+最好是将此设置为一个系统单元，从您的 HTTPS 服务器中分离出来。您可能需要在最初请求您的证书时运行 HTTP，同时您还不能运行 HTTPS 服务器。 IPv4和IPv6开始：
 
 ```
 sanic http_redir:app -H 0.0.0.0 -p 80
@@ -188,7 +188,7 @@ async def runner(app, app_server):
 
 ## 获取域名证书
 
-您可以从[我们的加密](https://letsencrypt.org/)获得免费证书。 通过您的软件包管理器安装 [certbot](https://certbot.eff.org/) 并请求证书：
+您可以从[我们的加密](https://letsencrypt.org/)获得免费证书。通过您的软件包管理器安装 [certbot](https://certbot.eff.org/) 并请求证书：
 
 ```sh
 sudo certbot certonly --key-type ecdsa --opeded-chain "ISRG Root X1" -d example.com -d www.example.com
@@ -196,4 +196,4 @@ sudo certbot certonly --key-type ecdsa --opeded-chain "ISRG Root X1" -d example.
 
 多个域名可以通过进一步的 "-d" 参数添加，所有的域名都存储到单个证书中，并保存到 "/etc/letsencrypt/live/example。 按照你在这里列出的首个域\*\* 的 om/\`。
 
-关键类型和首选链选项是获取最小大小证书文件所必需的， 使您的服务器尽可能以 _快速_ 运行非常重要。 该链仍将包含一个RSA证书，直到让我们加密他们的新的EC 链在所有主要浏览器中得到信任。
+关键类型和首选链选项是获取最小大小证书文件所必需的， 使您的服务器尽可能以 _快速_ 运行非常重要。该链仍将包含一个RSA证书，直到让我们加密他们的新的EC 链在所有主要浏览器中得到信任。

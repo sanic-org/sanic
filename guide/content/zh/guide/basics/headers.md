@@ -1,6 +1,6 @@
 # 请求头(Headers)
 
-请求和响应头分别在 `Request` 和 `HTTPResponse` 对象中起作用。 它们利用了 [multidict 包](https://multidict.readthedocs.io/en/stable/multidict.html#cimultidict)，该包允许单个键拥有多个值。
+请求和响应头分别在 `Request` 和 `HTTPResponse` 对象中起作用。它们利用了 [multidict 包](https://multidict.readthedocs.io/en/stable/multidict.html#cimultidict)，该包允许单个键拥有多个值。
 
 .. tip:: 提示一下
 

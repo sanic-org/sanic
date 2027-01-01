@@ -100,7 +100,7 @@ app = Sanic(__name__, load_env=False)
 
 ### 正在使用 Sanic.update_config
 
-`Sanic` 实例有一个用于加载配置的所有_多功能方法：`app.update_config`。 你可以为它提供到文件的路径、字典、类或任何其他类型的对象。
+`Sanic` 实例有一个用于加载配置的所有_多功能方法：`app.update_config`。你可以为它提供到文件的路径、字典、类或任何其他类型的对象。
 
 #### 从文件
 
@@ -211,7 +211,7 @@ app.update_config(MyConfig())
 
 ### 铸造类型
 
-当从环境变量加载时，Sanic会试图将这些值投射到预期的 Python 类型。 这尤其适用于：
+当从环境变量加载时，Sanic会试图将这些值投射到预期的 Python 类型。这尤其适用于：
 
 - `int`
 - `float`
@@ -337,7 +337,7 @@ class ValidationConverter(DetailedConverter):
 | REQUEST_MAX_HEADER_SIZE | 8192                  | 请求头可能有多大(字节)，默认值为8192字节                                      |
 | REQUEST_TIMEOUT                                                   | 60                    | 到达请求可能需要多长时间(秒)                                              |
 | 重置_TIMEOUT                                                        | 60                    | 处理过程可能需要多长时间(秒)                                              |
-| USE_UVLOOP                                                        | 真的                    | 是否覆盖循环策略使用 `uvloop` 。 只支持 `app.run` 。                                           |
+| USE_UVLOOP                                                        | 真的                    | 是否覆盖循环策略使用 `uvloop` 。只支持 `app.run` 。                                            |
 | WEBSOCKET_MAX_SIZE                           | 2^20                  | 收到消息的最大大小(字节)                                                |
 | WEBSOCKET_INTERVAL                                                | 20                    | 每个ping_interval 秒都会发送一个Ping 帧。                             |
 | WEBSOCKET_PING_TIMEOUT                       | 20                    | 当Pong在ping_timeout秒后未收到时，连接将被关闭                            |
@@ -357,25 +357,25 @@ class ValidationConverter(DetailedConverter):
 ### REQUEST_TIMEOUT
 
 请求超时测量当一个新打开的 TCP 连接传递到
-Sanic 后端服务器时本机之间的时间长度。 和收到整个HTTP请求时的即时通讯。 如果所需时间超过
+Sanic 后端服务器时本机之间的时间长度。 和收到整个HTTP请求时的即时通讯。如果所需时间超过
 `REQUEST_TIMEOUT` (秒), 这被视为客户端错误，所以Sanic生成一个 `HTTP 408` 响应
 并将其发送到客户端。 Set this parameter's value higher if your clients routinely pass very large request payloads
 or upload requests very slowly.
 
 ### 重置_TIMEOUT
 
-响应超时量度介于 Sanic 服务器通过 HTTP 请求到 Sanic App之间的时间。 即时HTTP响应发送到客户端。 如果时间超过`RESPONSE_TIMEOUT` (秒), 这被视为服务器错误，所以Sanic生成一个 `HTTP 503` 响应，并将其发送到客户端。 如果您的应用程序可能有长期运行的过程会延迟
+响应超时量度介于 Sanic 服务器通过 HTTP 请求到 Sanic App之间的时间。 即时HTTP响应发送到客户端。如果时间超过`RESPONSE_TIMEOUT` (秒), 这被视为服务器错误，所以Sanic生成一个 `HTTP 503` 响应，并将其发送到客户端。如果您的应用程序可能有长期运行的过程会延迟
 生成响应，则设置此参数的值更高。
 
 ### KEEP_ALIVEUT
 
-#### 什么是继续存活？ 保持活的超时值是什么？
+#### 什么是继续存活？保持活的超时值是什么？
 
-`Keep-Alive`是`HTTP 1.1`中引入的HTTP功能。 发送 HTTP 请求时 客户端(通常是一个网页浏览器应用程序)可以设置一个 `Keep-Alive` 头来指示http服务器(Sanic)在发送响应后不关闭TCP连接。 这允许客户端重新使用现有的 TCP 连接来发送其后的 HTTP 请求。 并确保客户端和服务器更有效的网络通信。
+`Keep-Alive`是`HTTP 1.1`中引入的HTTP功能。发送 HTTP 请求时 客户端(通常是一个网页浏览器应用程序)可以设置一个 `Keep-Alive` 头来指示http服务器(Sanic)在发送响应后不关闭TCP连接。这允许客户端重新使用现有的 TCP 连接来发送其后的 HTTP 请求。 并确保客户端和服务器更有效的网络通信。
 
-默认情况下，`KEEP_ALIVE`配置变量设置为 `True`。 如果您在应用程序中不需要此功能， 设置为 `False` 以使所有客户端连接在响应发出后立即关闭。 无论请求时是否有“Keep-Alive”标题。
+默认情况下，`KEEP_ALIVE`配置变量设置为 `True`。如果您在应用程序中不需要此功能， 设置为 `False` 以使所有客户端连接在响应发出后立即关闭。 无论请求时是否有“Keep-Alive”标题。
 
-服务器保持TCP连接打开的时间长度由服务器自己决定。 在Sanic中，该值使用`KEEP_ALIVE_TIMEOUT` 来配置它。 默认情况下，**它被设置为 120 秒**。 这意味着，如果客户端发送一个 `Keep-Alive` 头，在发送响应后，服务器将保持TCP 连接打开120秒。 并且客户端可以在此时间内重新使用连接发送另一个 HTTP 请求。
+服务器保持TCP连接打开的时间长度由服务器自己决定。在Sanic中，该值使用`KEEP_ALIVE_TIMEOUT` 来配置它。默认情况下，**它被设置为 120 秒**。这意味着，如果客户端发送一个 `Keep-Alive` 头，在发送响应后，服务器将保持TCP 连接打开120秒。 并且客户端可以在此时间内重新使用连接发送另一个 HTTP 请求。
 
 供参考：
 

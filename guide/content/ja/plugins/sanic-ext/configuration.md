@@ -4,7 +4,7 @@ title: Sanic Extensions - 設定
 
 # 設定
 
-Sanic Extensionsは、[Sanicを設定できる](../../guide/running/configuration.md)と同じ方法で設定できます。 これにより、Sanic Extensionsを非常に簡単に構成できます。
+Sanic Extensionsは、[Sanicを設定できる](../../guide/running/configuration.md)と同じ方法で設定できます。これにより、Sanic Extensionsを非常に簡単に構成できます。
 
 ```python
 app = Sanic("MyApp")
@@ -99,7 +99,7 @@ app.config.OAS_URL_PREFIX = "/apidocs"
 
 - **タイプ**: `bool`
 - **デフォルト**: `True`
-- **Description**: _ない_ルートの「OPTIONS」エンドポイントを自動的に生成するかどうか
+- **Description**: _な&#x3044;_&#x30EB;ートの「OPTIONS」エンドポイントを自動的に生成するかどうか
 
 ### `cors_expose_headers`
 

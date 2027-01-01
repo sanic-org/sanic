@@ -8,7 +8,7 @@ title: Sanic 扩展-背景记录器
 
 您可以设置 Sanic 扩展来从后台进程中记录您所有的消息。 This requires that you not be in [single process mode](../../guide/running/manager.md#single-process-mode).
 
-日志记录有时可能是一个昂贵的操作。 通过将所有登录推出到后台流程，您可以获得一些性能效益。
+日志记录有时可能是一个昂贵的操作。通过将所有登录推出到后台流程，您可以获得一些性能效益。
 
 ## 设置
 
@@ -28,7 +28,7 @@ app.config.LOGING = True
 
 ## 如何工作
 
-如果启用，扩展将创建 `multiprocessing.Queue` 。 它将移除[默认 Sanic loggers](../../guide/best practices/logging.md) 上的所有处理程序，并将其替换为 [`QueueHandler`](https://docs.python.org/3/library/logging.handlers.html#queuehandler)。 当消息被记录时，它将被处理器推送到队列。 并通过后台进程读取原有的日志处理程序。 这意味着您仍然可以将日志配置为正常，它应该“只能工作”。
+如果启用，扩展将创建 `multiprocessing.Queue` 。它将移除[默认 Sanic loggers](../../guide/best practices/logging.md) 上的所有处理程序，并将其替换为 [`QueueHandler`](https://docs.python.org/3/library/logging.handlers.html#queuehandler)。当消息被记录时，它将被处理器推送到队列。 并通过后台进程读取原有的日志处理程序。这意味着您仍然可以将日志配置为正常，它应该“只能工作”。
 
 ## 配置
 

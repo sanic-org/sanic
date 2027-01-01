@@ -3,14 +3,14 @@
 ## 一. 导言
 
 虽然Sanic可以直接在互联网上运行，但在互联网前使用代理
-服务器可能是有用的，例如Nginx。 这对于运行同一IP上的
+服务器可能是有用的，例如Nginx。这对于运行同一IP上的
 多个虚拟主机特别有用， 服务于NodeJS或除了
 单个Sanic应用之外的其他服务，并且它还允许有效地服务于静态文件。
 TLS和HTTP-2也很容易在这种代理上执行。
 
 我们正在设置 Sanic 应用程序仅在本地服务为127.0.0。 :8001，
 Nginx 安装负责为域示例.com上的公共互联网
-提供服务。 静态文件将由Nginx提供最大
+提供服务。静态文件将由Nginx提供最大
 性能。
 
 ## Proxied Sanic 应用
@@ -40,13 +40,12 @@ SANIC_FORWARDED_SECRET=_hostname sanic proxied_example --端口 8001
 ```
 
 We provide Sanic config `FORWARDED_SECRET` to identify which proxy it gets
-the remote addresses from. 请注意本地主机名前面的`_` 。
-这提供了基本的保护，免受那些假冒头头并传真到
+the remote addresses from. 请注意本地主机名前面的`_` 。这提供了基本的保护，免受那些假冒头头并传真到
 他们的IP地址等用户的伤害。
 
 ## SSL 证书
 
-安装 Certbot 并获得您所有域的节拍。 这将会在80端口上增加它自己的web服务器，以验证您控制给定的域名。
+安装 Certbot 并获得您所有域的节拍。这将会在80端口上增加它自己的web服务器，以验证您控制给定的域名。
 
 ```bash
 certbot -d example.com -d www.example.com
@@ -127,19 +126,19 @@ map $remote_addr $for_addr {
 }
 ```
 
-启动或重启 Nginx 以使更改生效。 例如：
+启动或重启 Nginx 以使更改生效。例如：
 
 ```bash
 systemctl 重启 nginx
 ```
 
-您应该能够在 `https://example.com` 上连接您的应用程序。 任何 404
+您应该能够在 `https://example.com` 上连接您的应用程序。任何 404
 错误将通过 Sanic's 错误页面处理， 并且当静态
 文件存在于给定路径时，它将由Nginx提供服务。
 
 ## 作为服务运行
 
-本部分是基于 `systemd` 的 Linux 发行版。 创建一个单位文件
+本部分是基于 `systemd` 的 Linux 发行版。创建一个单位文件
 `/etc/systemd/system/sanicexample.service`
 
 ```

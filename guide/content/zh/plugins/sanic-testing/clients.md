@@ -8,7 +8,7 @@ title: Sanic 测试-测试客户端
 
 ## 常规同步客户端： `SanicTestClient`
 
-`SanicTestClient` 在您的本地网络上运行一个实际版本的 Sanic Server 来运行测试程序。 每次调用端点时，它会旋转应用程序的版本，并将它绑定到主机OS上的套接字。 然后，它将使用 `httpx` 直接拨打该应用程序。
+`SanicTestClient` 在您的本地网络上运行一个实际版本的 Sanic Server 来运行测试程序。每次调用端点时，它会旋转应用程序的版本，并将它绑定到主机OS上的套接字。然后，它将使用 `httpx` 直接拨打该应用程序。
 
 这是测试Sanic应用的典型方式。
 
@@ -74,7 +74,7 @@ mgr.test_client.get("/path/to/endpoint")
 - `SanicTestClient.websocket`
 - `SanicTestClient.request`
 
-您可以使用这些方法 _almost_ 和您使用 `httpx`时的相同方法。 你传递到`httpx`的任何参数都将被接受，**有一个警告**：如果你在使用`test_client。 赤道`并想手动指定 HTTP 方法，你应该使用: `http_method`:
+您可以使用这些方法 _almost_ 和您使用 `httpx`时的相同方法。你传递到`httpx`的任何参数都将被接受，**有一个警告**：如果你在使用`test_client。 赤道`并想手动指定 HTTP 方法，你应该使用: `http_method`:
 
 ```python
 test_client.request("/path/to/endpoint", http_method="get")
@@ -82,7 +82,7 @@ test_client.request("/path/to/endpoint", http_method="get")
 
 ## ASGI async client: `SanicASGITestClient`
 
-不同于“SanicTestClient”在每个请求上旋转服务器，`SanicASGITestClient`不是。 相反，它使用`httpx`库来执行 Sanic 作为ASGI 应用程序来到内部并执行路由处理器。
+不同于“SanicTestClient”在每个请求上旋转服务器，`SanicASGITestClient`不是。相反，它使用`httpx`库来执行 Sanic 作为ASGI 应用程序来到内部并执行路由处理器。
 
 .. 列:
 
@@ -108,9 +108,9 @@ test_client.request("/path/to/endpoint", http_method="get")
 
 ## 持久服务客户端: `ReusableClient`
 
-此客户端在类似于`SanicTestClient`的前提下工作，因为它代表了您应用程序的实例，并且向它提出了真正的 HTTP 请求。 然而，与`SanicTestClient`不同的是，当使用 `ReusableClient` 时，你会控制应用程序的生命周期。
+此客户端在类似于`SanicTestClient`的前提下工作，因为它代表了您应用程序的实例，并且向它提出了真正的 HTTP 请求。然而，与`SanicTestClient`不同的是，当使用 `ReusableClient` 时，你会控制应用程序的生命周期。
 
-这意味着每个请求 **不** 启动一个新的 web 服务器。 相反，您将根据需要启动并停止服务器，并且可以向同一个运行中的实例多次提出请求。
+这意味着每个请求 **不** 启动一个新的 web 服务器。相反，您将根据需要启动并停止服务器，并且可以向同一个运行中的实例多次提出请求。
 
 .. 列:
 

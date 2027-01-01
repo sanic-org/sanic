@@ -13,10 +13,18 @@ on:
       - current-release
       - "*LTS"
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   coverage:
     name: Check coverage
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     strategy:
       fail-fast: false
 

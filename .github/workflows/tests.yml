@@ -15,11 +15,19 @@ on:
       - "*LTS"
     types: [opened, synchronize, reopened, ready_for_review]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   run_tests:
     name: "${{ matrix.config.platform == 'windows-latest' && 'Windows' || 'Linux' }} / Python ${{ matrix.config.python-version }} / tox -e ${{ matrix.config.tox-env }}"
     if: github.event.pull_request.draft == false
     runs-on: ${{ matrix.config.platform || 'ubuntu-latest' }}
+    timeout-minutes: 30
     strategy:
       fail-fast: true
       matrix:

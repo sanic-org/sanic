@@ -1,12 +1,12 @@
 # 日志记录
 
-Sanic 允许您根据[Python log, 错误日志](https://docs.python.org/3/howto/logging.html)对请求进行不同类型的日志(访问日志, 错误日志)。 如果您想要创建一个新的配置，您应该在 Python 日志记录中获得一些基本知识。
+Sanic 允许您根据[Python log, 错误日志](https://docs.python.org/3/howto/logging.html)对请求进行不同类型的日志(访问日志, 错误日志)。如果您想要创建一个新的配置，您应该在 Python 日志记录中获得一些基本知识。
 
-但不要担心的是，沙尼克船在箱子里有一些合理的日志缺失。 在方框中，它使用一个 `AutoFormatter` 来格式化日志，取决于您是否处于调试模式。 我们将告诉你如何稍后强制这个操作。
+但不要担心的是，沙尼克船在箱子里有一些合理的日志缺失。在方框中，它使用一个 `AutoFormatter` 来格式化日志，取决于您是否处于调试模式。我们将告诉你如何稍后强制这个操作。
 
 ## 快速开始
 
-让我们首先看看本地开发中日志可能看起来像是什么。 为此，我们将使用 Sanic 提供的默认日志配置，并确保在开发模式中运行 Sanic。
+让我们首先看看本地开发中日志可能看起来像是什么。为此，我们将使用 Sanic 提供的默认日志配置，并确保在开发模式中运行 Sanic。
 
 .. 列:
 
@@ -58,7 +58,7 @@ sanic path.to.server:app --dev
 - **production** 模式下的默认日志级别是 `INFO` 。
 - **debug** 模式下的默认日志级别是 `DEBUG` 。
 - 在 **debug** 模式中，日志消息将没有时间戳(访问日志除外)。
-- 如果终端支持它，Sanic将尝试对日志进行颜色。 如果你正在Docker中使用docker-compose，你可能需要在你的`docker-compose.yml`文件中设置`tty：true`来查看颜色。
+- 如果终端支持它，Sanic将尝试对日志进行颜色。如果你正在Docker中使用docker-compose，你可能需要在你的`docker-compose.yml`文件中设置`tty：true`来查看颜色。
 
 ## Sanic伐木者
 
@@ -96,7 +96,7 @@ logger.info('这是一个root logger message')
 
 ## 默认日志配置
 
-当您不提供自己的时候，默认日志配置为 Sanic 飞船。 此配置存储在 `sanic.log.LOGGING_CONFIG_DEFAULTS` 中。
+当您不提供自己的时候，默认日志配置为 Sanic 飞船。此配置存储在 `sanic.log.LOGGING_CONFIG_DEFAULTS` 中。
 
 ```python
 {
@@ -215,4 +215,4 @@ Sanic 为访问日志提供额外参数。
 
 ## 旧日志记录
 
-Sanic 24.3引入了许多伐木变化。 主要的变动与伐木格式有关。 如果你喜欢旧版日志格式，你可以使用 `sanic.logging.formter.LegacyFormatter` 和 `sanic.logging.formter.LegacyAccessFormatter` 格式。
+Sanic 24.3引入了许多伐木变化。主要的变动与伐木格式有关。如果你喜欢旧版日志格式，你可以使用 `sanic.logging.formter.LegacyFormatter` 和 `sanic.logging.formter.LegacyAccessFormatter` 格式。

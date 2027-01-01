@@ -76,7 +76,7 @@ sanic path.to:app -r -R /path/to/one -R /path/to/two
 
 ## Development REPL
 
-Sanic CLI 带有一个 REPL (又名“读-写循环”)，可用来与您的应用程序进行交互。 这对调试和测试非常有用。 一个 REPL 是当你在没有任何参数的情况下运行 `python` 时得到的交互式外壳。
+Sanic CLI 带有一个 REPL (又名“读-写循环”)，可用来与您的应用程序进行交互。这对调试和测试非常有用。一个 REPL 是当你在没有任何参数的情况下运行 `python` 时得到的交互式外壳。
 
 .. 列:
 
@@ -108,12 +108,12 @@ sanic path.to.server:app --dev
 
 ![](/assets/images/repli.png)
 
-如上文截图所示，REPL将自动为全局命名空间添加几个变量。 它们是：
+如上文截图所示，REPL将自动为全局命名空间添加几个变量。它们是：
 
-- `app` - Sanic 应用程序实例。 这是传递到 `sanic` CLI 的相同实例。
-- `sanic` - `sanic` 模块。 这是在您运行 "import sanic" 时导入的同一个模块。
-- `do` - 一个将创建模拟`Request`对象并将其传递给您的应用程序的函数。 这对测试你来自REPL的申请非常有用。
-- `client` - 一个`httpx.glient`的实例被配置为向您的应用程序提出请求。 这对测试你来自REPL的申请非常有用。 **注意：** 只有在你的环境中安装了 `httpx` 时，这才是可用的。
+- `app` - Sanic 应用程序实例。这是传递到 `sanic` CLI 的相同实例。
+- `sanic` - `sanic` 模块。这是在您运行 "import sanic" 时导入的同一个模块。
+- `do` - 一个将创建模拟`Request`对象并将其传递给您的应用程序的函数。这对测试你来自REPL的申请非常有用。
+- `client` - 一个`httpx.glient`的实例被配置为向您的应用程序提出请求。这对测试你来自REPL的申请非常有用。**注意：** 只有在你的环境中安装了 `httpx` 时，这才是可用的。
 
 ### Async/Awaw 支持
 
@@ -134,13 +134,13 @@ REPL 支持 `async`/`await` 语法。这意味着你可以使用 `await` 来等�
 
 ### `app`变量
 
-你需要记住，`app`变量是你的应用程序实例，因为它是在REPL启动时存在的。 它是运行CLI 命令时加载的实例。 这意味着对你的源代码的任何更改，然后在工人中重新加载，都不会反映在`app`变量中。 如果你想要与重新加载的应用进行交互，你需要重新启动REPL。
+你需要记住，`app`变量是你的应用程序实例，因为它是在REPL启动时存在的。它是运行CLI 命令时加载的实例。这意味着对你的源代码的任何更改，然后在工人中重新加载，都不会反映在`app`变量中。如果你想要与重新加载的应用进行交互，你需要重新启动REPL。
 
 然而，访问REPL中的原始应用程序以进行临时测试和调试也非常有用。
 
 ### "客户端" 变量
 
-当 [httpx](https://www.python-httpx.org/) 安装在您的环境中时，"client" 变量将可在REPL中找到。 这是一个 `httpxClient` 的实例，它被配置为向您正在运行的应用程序提出请求。
+当 [httpx](https://www.python-httpx.org/) 安装在您的环境中时，"client" 变量将可在REPL中找到。这是一个 `httpxClient` 的实例，它被配置为向您正在运行的应用程序提出请求。
 
 .. 列:
 
@@ -159,7 +159,7 @@ REPL 支持 `async`/`await` 语法。这意味着你可以使用 `await` 来等�
 
 ### `do`函数
 
-正如上文所讨论的那样，“app”实例就像启动REPL时那样存在，并且在REPL内部进行了修改。 导致服务器重新加载的实例的任何更改都不会反映在`app`变量中。 这是`do`函数的位置。
+正如上文所讨论的那样，“app”实例就像启动REPL时那样存在，并且在REPL内部进行了修改。导致服务器重新加载的实例的任何更改都不会反映在`app`变量中。这是`do`函数的位置。
 
 让我们说你已经修改了你在REPL中的应用程序以添加一条新的路由：
 
@@ -171,14 +171,14 @@ REPL 支持 `async`/`await` 语法。这意味着你可以使用 `await` 来等�
 >>
 ```
 
-您可以使用 `do` 函数模拟请求，并将其传递到应用程序中，仿佛它是一个真正的 HTTP 请求。 这将允许您测试您的新路线，而不必重新启动REPL。
+您可以使用 `do` 函数模拟请求，并将其传递到应用程序中，仿佛它是一个真正的 HTTP 请求。这将允许您测试您的新路线，而不必重新启动REPL。
 
 ```python
 >>>>正在等待 do("/new-route")
 结果(request=<Request: GET /new-route>, response=<JSONResponse: 200 application/json>)
 ```
 
-`do`函数返回一个包含 `Request` 和 `Response` 对象的 `Result` 对象。 这是一个 `NamedTuple` ，因此您可以按名称访问值：
+`do`函数返回一个包含 `Request` 和 `Response` 对象的 `Result` 对象。这是一个 `NamedTuple` ，因此您可以按名称访问值：
 
 ```python
 >>>> 结果 = 等待完成("/new-route")
@@ -246,8 +246,7 @@ sanic path.to:app -d
 
 在 v23.12 `--dev` 旗帜上添加了能够启动一个REPL 详见[Development REPL](./development.md#development-reply)部分。
 
-到 v23.12，`--dev` 旗帜大致等于`--debug --reload --reload --repli`。 使用 "--dev" 将需要你明确开头点击 "ENTER"，然后通过 "--repli" 旗帜明确开头。
-在 v23.12之前，"--dev" 旗帜更类似于“--debug --reload\`”。
+到 v23.12，`--dev` 旗帜大致等于`--debug --reload --reload --repli`。使用 "--dev" 将需要你明确开头点击 "ENTER"，然后通过 "--repli" 旗帜明确开头。在 v23.12之前，"--dev" 旗帜更类似于“--debug --reload\`”。
 
 .. 列:
 
@@ -265,9 +264,9 @@ sanic path.to:app --dev --no-repl
 
 ## 自动TLS证书
 
-当在 `DEBUG` 模式下运行时，您可以要求Sanic 处理本地主机临时TLS 证书的设置。 如果您想要访问 'https://' 本地发展环境，这将是很有帮助的。
+当在 `DEBUG` 模式下运行时，您可以要求Sanic 处理本地主机临时TLS 证书的设置。如果您想要访问 'https://' 本地发展环境，这将是很有帮助的。
 
-此功能由 [mkcert](https://github.com/FiloSottile/mkcert) 或 [trustme](https://github.com/python-trio/trustme) 提供。 两者都是好的选择，但也有一些差异。 `Trustme` 是一个 Python 库，可以安装在 `pip` 里的环境。 这使得可以轻松地处理Envrionment，但在运行 HTTP/3 服务器时是不兼容的。 `mkcert`可能是一个更多的安装过程，但可以安装本地CA并使其更容易使用。
+此功能由 [mkcert](https://github.com/FiloSottile/mkcert) 或 [trustme](https://github.com/python-trio/trustme) 提供。两者都是好的选择，但也有一些差异。 `Trustme` 是一个 Python 库，可以安装在 `pip` 里的环境。这使得可以轻松地处理Envrionment，但在运行 HTTP/3 服务器时是不兼容的。 `mkcert`可能是一个更多的安装过程，但可以安装本地CA并使其更容易使用。
 
 .. 列:
 

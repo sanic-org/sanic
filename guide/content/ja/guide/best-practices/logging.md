@@ -1,12 +1,12 @@
 # ログ
 
-Sanicはformat@@0(https://docs.python.org/3/howto/logging.html)に基づいてリクエストの異なるタイプのログ(アクセスログ、エラーログ)を行うことができます。 新しい設定を作成したい場合は、Pythonロギングに関する基本的な知識を持っている必要があります。
+Sanicはformat@@0(https://docs.python.org/3/howto/logging.html)に基づいてリクエストの異なるタイプのログ(アクセスログ、エラーログ)を行うことができます。新しい設定を作成したい場合は、Pythonロギングに関する基本的な知識を持っている必要があります。
 
-しかし、Sanicは、箱の中からいくつかの賢明なロギングデフォルトで出荷されます。 デバッグモードであるかどうかに応じてログをフォーマットする `AutoFormatter` を使用します。 これを後で強制する方法をお見せします。
+しかし、Sanicは、箱の中からいくつかの賢明なロギングデフォルトで出荷されます。デバッグモードであるかどうかに応じてログをフォーマットする `AutoFormatter` を使用します。これを後で強制する方法をお見せします。
 
 ## クイックスタート
 
-まずは、ローカル開発におけるロギングの様子を見てみましょう。 このために、Sanicが提供するデフォルトのロギング設定を使用し、開発モードでSanicを実行するようにします。
+まずは、ローカル開発におけるロギングの様子を見てみましょう。このために、Sanicが提供するデフォルトのロギング設定を使用し、開発モードでSanicを実行するようにします。
 
 .. 列::
 
@@ -96,7 +96,7 @@ logger.info('This is a root logger message')
 
 ## デフォルトのログ設定
 
-Sanic は、独自のロギング設定を提供しない場合に使用されるデフォルトのロギング設定を持っています。 この設定は `sanic.log.LOGGING_CONFIG_DEFAULTS` に保存されます。
+Sanic は、独自のロギング設定を提供しない場合に使用されるデフォルトのロギング設定を持っています。この設定は `sanic.log.LOGGING_CONFIG_DEFAULTS` に保存されます。
 
 ```python
 {
@@ -215,4 +215,4 @@ Sanicはアクセスロガーに追加のパラメータを提供します。
 
 ## レガシーログ
 
-Sanic 24.3では多くのロギング変更が導入されました。 主な変更点は、ロギングフォーマットに関連していました。 従来のログ形式を使用する場合は、`sanic.logging.formatter.LegacyFormatter.LegacyFormatter` と `sanic.logging.formatter.LegacyAccessFormatter` 形式を使用します。
+Sanic 24.3では多くのロギング変更が導入されました。主な変更点は、ロギングフォーマットに関連していました。従来のログ形式を使用する場合は、`sanic.logging.formatter.LegacyFormatter.LegacyFormatter` と `sanic.logging.formatter.LegacyAccessFormatter` 形式を使用します。

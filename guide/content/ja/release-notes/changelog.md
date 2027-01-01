@@ -244,7 +244,7 @@ _当時の状況により、v.23.9はスキップされました。 _
 ### ドキュメントの改善
 
 - [#2741](https://github.com/sanic-org/sanic/pull/2741) Better documentation examples about running Sanic
-  From that list, the items to highlight in the release notes:
+From that list, the items to highlight in the release notes:
 
 ## バージョン 23.3.0
 
@@ -443,7 +443,7 @@ _当時の状況により、v.23.9はスキップされました。 _
 ### 特徴
 
 - [#2378](https://github.com/sanic-org/sanic/pull/2378) `DEBUG`モードでHTTP/3とTLS証明書の自動生成を導入する
-  - 👶 _早期にリリースされる機能_: HTTP/3 を超えてサニックにサービスを提供することは早期リリース機能です。 まだHTTP/3 の仕様を完全にカバーしているわけではありませんが、代わりに、Sanic の既存の HTTP/1.1 サーバーとの機能準拠を目指しています。 Websocket、WebTransport、プッシュ応答は、まだ実装されていないいくつかの機能の例です。
+  - 👶 _早期にリリースされる機能_: HTTP/3 を超えてサニックにサービスを提供することは早期リリース機能です。まだHTTP/3 の仕様を完全にカバーしているわけではありませんが、代わりに、Sanic の既存の HTTP/1.1 サーバーとの機能準拠を目指しています。 Websocket、WebTransport、プッシュ応答は、まだ実装されていないいくつかの機能の例です。
   - 📦 _EXTRA要求_: すべてのHTTPクライアントがHTTP/3サーバーとインターフェースできるわけではありません。 [HTTP/3 対応クライアント](https://curl.se/docs/http3.html) をインストールする必要があります。
   - 📦 _EXTRA REQUIREMENT_: TLS の自己生成を使用するには、 [mkcert](https://github.com/FiloSottile/mkcert) または [trustme](https://github.com/python-trio/trustme)のいずれかをインストールする必要があります。
 - [#2416](https://github.com/sanic-org/sanic/pull/2416) `task.cancel`にメッセージを追加する
@@ -505,7 +505,7 @@ _当時の状況により、v.23.9はスキップされました。 _
   - 👶 _ベータ機能_: この機能は `path` タイプのマッチングでは動作せず、ベータ機能としてのみリリースされています。
 - [sanic-routing#57](https://github.com/sanic-org/sanic-routing/pull/57) `register_pattern`を`str`または`Pattern`に変更します。
 - [sanic-routing#58](https://github.com/sanic-org/sanic-routing/pull/58) 空でない文字列のみのデフォルトのマッチングと、新しい `strorempty` パターンタイプ
-  - 🚨 _BREAKING CHANGE_: 以前は動的な文字列パラメータ (`/<foo>` または `/<foo:str>`) を持つルートが任意の文字列にマッチします。 空の文字列も含めてね 空でない文字列と**のみ**が一致します。 古い動作を保持するには、新しいパラメータ `/<foo:strorempty> ` を使用します。
+  - 🚨 _BREAKING CHANGE_: 以前は動的な文字列パラメータ (`/<foo>` または `/<foo:str>`) を持つルートが任意の文字列にマッチします。 空の文字列も含めてね空でない文字列と**のみ**が一致します。古い動作を保持するには、新しいパラメータ `/<foo:strorempty> ` を使用します。
 
 ### バグ修正
 
@@ -558,7 +558,7 @@ _当時の状況により、v.23.9はスキップされました。 _
 - [#2264](https://github.com/sanic-org/sanic/pull/2264) オプションの `uvloop` 設定で
 - [#2270](https://github.com/sanic-org/sanic/pull/2270) 複数の TLS 証明書を使用した Vhost サポート
 - [#2277](https://github.com/sanic-org/sanic/pull/2277) シグナルルーティングを変更して一貫性を高めます。
-  - _BREAKING CHANGE_:手動でルーティングしていた場合は、改ざんの変更があります。 シグナルルーターの「get」は100%決定的なものではなくなりました。 返される信号をループさせて、要件を適切にマッチングするための追加のステップが追加されました。 `app.dispatch` や `bp.dispatch` を使ってシグナルがディスパッチされている場合、変更はありません。
+  - _BREAKING CHANGE_:手動でルーティングしていた場合は、改ざんの変更があります。シグナルルーターの「get」は100%決定的なものではなくなりました。返される信号をループさせて、要件を適切にマッチングするための追加のステップが追加されました。 `app.dispatch` や `bp.dispatch` を使ってシグナルがディスパッチされている場合、変更はありません。
 - [#2290](https://github.com/sanic-org/sanic/pull/2290) 文脈例外を追加する
 - [#2291](https://github.com/sanic-org/sanic/pull/2291) 参加コンキャットのパフォーマンスを向上させる
 - [#2295](https://github.com/sanic-org/sanic/pull/2295), [#2316](https://github.com/sanic-org/sanic/pull/2331), [#2331](https://github.com/sanic-org/sanic/pull/2331) CLIとアプリケーションの状態を再構築し、`app.run`を使用するとコマンドパリティを強化します。
@@ -591,7 +591,7 @@ _当時の状況により、v.23.9はスキップされました。 _
   - `sanic.exceptions.abort`
   - `sanic.views.CompositionView`
   - `sanic.response.StreamingHTTPResponse`
-    - _注意:_ `stream()` レスポンスメソッド (呼び出し可能なストリーミング関数を渡す) は廃止され、v22.6 で削除されます。 新しいスタイルのすべてのストリーミング応答をアップグレードする必要があります: https://sanicframework.org/ja/guide/advanced/streaming.html#response-stream
+    - _注意:_ `stream()` レスポンスメソッド (呼び出し可能なストリーミング関数を渡す) は廃止され、v22.6 で削除されます。新しいスタイルのすべてのストリーミング応答をアップグレードする必要があります: https://sanicframework.org/ja/guide/advanced/streaming.html#response-stream
 - [#2320](https://github.com/sanic-org/sanic/pull/2320) Configからエラーハンドラ設定用アプリインスタンスを削除します
 
 ### 開発者のインフラストラクチャ
@@ -1375,7 +1375,7 @@ December 2020, and therefore passing Python\'s official support version
   元のユースケースの置き換えとして追加されました。
 
 - [#1472](https://github.com/sanic-org/sanic/pull/1472) Request class `repr` 実装の
-  不要な `None` チェックを削除します。 この
+  不要な `None` チェックを削除します。この
   は、`<Request>`からリクエストのデフォルトの`repr`を
   `<Request: None />`に変更します。
 
@@ -1404,7 +1404,7 @@ December 2020, and therefore passing Python\'s official support version
 
 - [#1423](https://github.com/sanic-org/sanic/pull/1423)
   リクエストストリーミングを改善しました。 `request.stream` はバインドされていないキューの代わりに、バインドされたサイズのバッファ
-  になりました。 呼び出し側は
+  になりました。呼び出し側は
   `await request.stream.get()` の代わりに
   `await request.stream.read()` を呼び出し、本文の各部分を読み取る必要があります。
 
@@ -1414,8 +1414,8 @@ December 2020, and therefore passing Python\'s official support version
 
 - [#1502](https://github.com/sanic-org/sanic/pull/1502) Sanicは、
   `time.time()`の先頭に追加し、毎秒1回更新して、
-  過剰な`time.time()`の呼び出しを回避します。 実装が
-  に観察され、メモリリークが発生する場合がありました。 プリフェッチ
+  過剰な`time.time()`の呼び出しを回避します。実装が
+  に観察され、メモリリークが発生する場合がありました。プリフェッチ
   の利点は無視できるように見えたため、これが削除されました。 Fixes
   [#1500](https://github.com/sanic-org/sanic/pull/1500)
 - [#1501](https://github.com/sanic-org/sanic/pull/1501) Fix a bug in

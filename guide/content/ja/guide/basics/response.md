@@ -4,7 +4,7 @@
 
 そのステートメントを明確にするには:
 
-- ハンドラがクライアントにバイトを送信するための独自のパターンを処理するストリーミングエンドポイントでない限り、 戻り値は :class:`sanic のインスタンスでなければなりません。 esponse.HTTPResponse` (format@@0(../advanced/streaming.md#response-streaming)を参照してください)。 **ほとんどの** ユースケースでは、レスポンスを返す必要があります。
+- ハンドラがクライアントにバイトを送信するための独自のパターンを処理するストリーミングエンドポイントでない限り、 戻り値は :class:`sanic のインスタンスでなければなりません。 esponse.HTTPResponse` (format@@0(../advanced/streaming.md#response-streaming)を参照してください)。**ほとんどの** ユースケースでは、レスポンスを返す必要があります。
 - ミドルウェアがレスポンスオブジェクトを返す場合は、ハンドラが何でも代わりに使用されます (詳細については、 [middleware](./middleware.md) を参照)。
 
 基本的なハンドラーは以下のようになります。 :class:`sanic.response.HTTPResponse` オブジェクトは、クライアントに返されるステータス、本文、およびヘッダーを設定できます。
@@ -128,7 +128,7 @@ async def handler(request):
 ```
 ````
 
-Sanicはファイルを調べ、MIMEタイプを推測し、コンテンツ型に適切な値を使用します。 必要に応じて、次のように説明できます。
+Sanicはファイルを調べ、MIMEタイプを推測し、コンテンツ型に適切な値を使用します。必要に応じて、次のように説明できます。
 
 ```python
 file("/path/to/whatever.png", mime_type="image/png")
@@ -230,7 +230,7 @@ async def handler(request):
 
 ## 既定のステータス
 
-レスポンスのデフォルトの HTTP ステータスコードは `200` です。 変更が必要な場合は、responseメソッドで行うことができます。
+レスポンスのデフォルトの HTTP ステータスコードは `200` です。変更が必要な場合は、responseメソッドで行うことができます。
 
 ```python
 @app.post("/")
@@ -241,7 +241,7 @@ async def create_new(request):
 
 ## JSON データを返す
 
-v22.12 から始まります。`sanic.json` コンビニエンスメソッドを使用すると、 :class:`sanic.response.types.JSONResponse` という `HTTPResponse` のサブクラスが返されます。 このオブジェクト
+v22.12 から始まります。`sanic.json` コンビニエンスメソッドを使用すると、 :class:`sanic.response.types.JSONResponse` という `HTTPResponse` のサブクラスが返されます。このオブジェクト
 には、一般的なJSONボディを変更するための便利なメソッドがいくつかあります。
 
 ```python
@@ -296,4 +296,4 @@ resp.append("else")
 resp.raw_body.append("something")
 ```
 
-_v22.9_に追加されました
+_v22.&#x39;_&#x306B;追加されました

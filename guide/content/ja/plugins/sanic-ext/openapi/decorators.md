@@ -4,7 +4,7 @@ title: Sanic Extensions - OAS Decorators
 
 # デコレーター
 
-スキーマにコンテンツを追加する主なメカニズムは、エンドポイントを飾ることです。 過去に
+スキーマにコンテンツを追加する主なメカニズムは、エンドポイントを飾ることです。過去に
 が`sanic-openapi`を使ったことがあるなら、これはよく知っているはずです。 The decorators and their arguments match closely
 the [OAS v3.0 specification](https://swagger.io/specification/).
 
@@ -53,7 +53,7 @@ class UserProfile:
 
 ### `@openapi.definition`
 
-`@openapi.definition` デコレータを使用すると、一度にパス上の操作のすべての部分を定義できます。 それは装飾者の残りの部分と同じ操作定義を作成する能力を持っているという点でオムニバス
+`@openapi.definition` デコレータを使用すると、一度にパス上の操作のすべての部分を定義できます。それは装飾者の残りの部分と同じ操作定義を作成する能力を持っているという点でオムニバス
 デコレータです。
 複数のフィールド固有のデコレータまたは単一のデコレータを使用することは、開発者にとってスタイルの選択です。
 
@@ -92,7 +92,7 @@ class UserProfile:
 
 .. 列::
 
-_より多くの例については以下を参照してください。 以下のデコレータのいずれかの値は、対応する
+_より多くの例については以下を参照してください。以下のデコレータのいずれかの値は、対応する
 キーワード引数で使用できます。_
 
 ## フィールド固有の装飾
@@ -465,7 +465,7 @@ openapi.exclude(bp=some_blueprint)
 ```
 ````
 
-`add_security_scheme` を使用することを忘れないでください。 詳細は [security](./security.md) を参照してください。
+`add_security_scheme` を使用することを忘れないでください。詳細は [security](./security.md) を参照してください。
 \`\`
 
 ## Pydanticとの統合
@@ -517,4 +517,4 @@ async def get(request):
 `ref_template`を設定することが重要です。デフォルトではPydanticは標準のOASではないテンプレートを選択します。 これにより、最終的なドキュメントを生成する際にスキーマが見つかりません。
 ```
 
-_v22.9_に追加されました
+_v22.&#x39;_&#x306B;追加されました

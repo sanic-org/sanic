@@ -23,7 +23,7 @@ orientation.
 参与者不可接受的行为实例包括：
 
 - 性化语言或图像的使用以及不受欢迎的性关注或
-  的进展情况
+的进展情况
 - 挑选、侮辱/贬损性评论以及个人或政治攻击
 - 公开或私下骚扰行为
 - 未经明确许可，发布他人的私人信息，例如物理或电子
@@ -53,11 +53,10 @@ further defined and clarified by project maintainers.
 
 ## 执行
 
-可能是通过联系项目团队Adam@sanicframework.org报告的滥用、骚扰或其他令人无法接受的行为。 所有
+可能是通过联系项目团队Adam@sanicframework.org报告的滥用、骚扰或其他令人无法接受的行为。所有
 申诉都将得到审查和调查，结果将产生
-被认为是必要和适合当时情况的答复。 项目组负责
-对事件报告者保密。
-具体执法政策的进一步细节可另行公布。
+被认为是必要和适合当时情况的答复。项目组负责
+对事件报告者保密。具体执法政策的进一步细节可另行公布。
 
 Project maintainers who do not follow or enforce the Code of Conduct in good
 faith may face temporary or permanent repercussions as determined by other

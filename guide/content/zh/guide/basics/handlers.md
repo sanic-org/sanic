@@ -1,6 +1,6 @@
 # 响应函数(Handlers)
 
-下一个重要的构件块是你的 _handlers_。 它们有时也被称为“视图”。
+下一个重要的构件块是你的 _handlers_。它们有时也被称为“视图”。
 
 在 Sanic 中，响应函数可以是任何一个可调用程序，它至少以一个 :class:`sanic.request.Request`  实例作为参数，并返回一个 :class:`sanic.response.HTTPResponse` 实例或一个执行其他操作的协同程序作为响应。
 
@@ -28,13 +28,14 @@ async def i_am_ALSO_a_handler(request):
 
 还有另外两个点需要注意一下：
 
-1. 你可以不用直接使用 :class:`sanic.response.HTTPresponse` 实例去返回数据 使用[方便方法](./response.md#methods)非常简单。
+1. 你可以不用直接使用 :class:`sanic.response.HTTPresponse` 实例去返回数据使用[方便方法](./response.md#methods)非常简单。
 
    - `from sanic import json`
    - `from sanic import html`
    - `from sanic import redirect`
    - _etc_
-2. 正如我们将在[串流部分](../advanced/streaming.md#response-streaming)中看到的那样，您并不总是需要返回一个对象。 如果您使用这个底层的 API，您可以在处理程序内部控制响应的流程，并且不需要使用返回对象。
+
+2. 正如我们将在[串流部分](../advanced/streaming.md#response-streaming)中看到的那样，您并不总是需要返回一个对象。如果您使用这个底层的 API，您可以在处理程序内部控制响应的流程，并且不需要使用返回对象。
 
 .. tip:: 提示
 
@@ -44,7 +45,7 @@ async def i_am_ALSO_a_handler(request):
 
 ### 一个简单的基于函数的处理器
 
-创建路由处理程序的最常见方式是装饰函数。 它为路由定义创建了一个视觉上简洁的标识。 我们稍后将了解更多关于[路由](./routing.md)
+创建路由处理程序的最常见方式是装饰函数。它为路由定义创建了一个视觉上简洁的标识。我们稍后将了解更多关于[路由](./routing.md)
 
 .. column::
 
@@ -124,11 +125,11 @@ async def async_handler(request):
 ```
 ````
 
-好的... 这是一个夸张得离谱的结果。 你们所看到的任何基准都本质上是非常偏颇的。 这个例子旨在极度展示`async/await`在web开发领域的优势。 结果肯定会有所不同。 像Sanic和其他异步Python库并非神奇的解决方案，能自动让程序运行更快。 它们使程序执行更加高效。
+好的... 这是一个夸张得离谱的结果。你们所看到的任何基准都本质上是非常偏颇的。这个例子旨在极度展示`async/await`在web开发领域的优势。结果肯定会有所不同。像Sanic和其他异步Python库并非神奇的解决方案，能自动让程序运行更快。它们使程序执行更加高效。
 
 在我们的示例中，异步版本之所以表现优秀，是因为当一个请求在“睡眠”（等待）时，它可以开始处理另一个请求，然后再处理下一个、下一个、下一个……以此类推，实现并行处理多个请求，从而大大提高服务器的吞吐量。
 
-但是，这就是关键所在！ Sanic之所以快，是因为它充分利用可用资源并榨取其性能潜力。 它可以同时处理大量请求，这就意味着每秒能够处理更多的请求。
+但是，这就是关键所在！ Sanic之所以快，是因为它充分利用可用资源并榨取其性能潜力。它可以同时处理大量请求，这就意味着每秒能够处理更多的请求。
 
 .. 提示：一个常见的误区！
 
@@ -157,7 +158,7 @@ async def typed_handler(request: Request) -> HTTPResponse:
 
 ## 为您的处理器命名
 
-所有处理器都会自动命名。 这对于调试和在模板中生成URL非常有用。 如果不特别指定，将使用的名称就是函数的名
+所有处理器都会自动命名。这对于调试和在模板中生成URL非常有用。如果不特别指定，将使用的名称就是函数的名
 
 .. column::
 

@@ -154,4 +154,4 @@ If auto-reload is turned on, then changes to your template files should trigger 
 
 ## Configuration
 
-See `templating_enable_async` and `templating_path_to_templates` in [settings](./configuration.md#settings).
+See `templating_enable_async` and `templating_path_to_templates` in [settings](../configuration.md#settings).

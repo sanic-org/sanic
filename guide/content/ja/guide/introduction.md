@@ -19,7 +19,7 @@ Sanic は Python 3.10+ のウェブサーバーであり、高速に動作する
 
 まず最初に、水に飛び込む前に、Sanicは他のフレームワークとは異なることを知っておくべきです。
 
-最初の文には大きな間違いがあります。なぜなら、Sanic は **framework** と **web server** の両方であるからです。 展開セクションでは、これについてもう少し詳しく説明します。
+最初の文には大きな間違いがあります。なぜなら、Sanic は **framework** と **web server** の両方であるからです。展開セクションでは、これについてもう少し詳しく説明します。
 
 しかし、Sanicには、プロダクショングレードのWebアプリケーションを作成、デプロイ、およびスケーリングするために必要なものがすべて揃っています。 🚀
 
@@ -62,7 +62,7 @@ format@@0(https://opencollective.com/sanic-org) をご覧ください。
 
 ## コミュニティに参加する
 
-ディスカッションの主なチャンネルは、format@@0(https://community.sanicframework.org/)にあります。 ライブディスカッションやチャットのための[Discord Server](https://discord.gg/FARQzAEMAA)もあります。
+ディスカッションの主なチャンネルは、format@@0(https://community.sanicframework.org/)にあります。ライブディスカッションやチャットのための[Discord Server](https://discord.gg/FARQzAEMAA)もあります。
 
 Stackoverflow `[sanic]` タグはプロジェクトメンテナーによってformat@@1(https://stackoverflow.com/questions/tagged/sanic)です。
 

@@ -71,7 +71,7 @@ app.add_route(FooBar.as_view(), "/foobar")
 
 ## ビューの定義
 
-クラスベースのビューは、 :class:`sanic.views.HTTPMethodView` のサブクラスでなければなりません。 その後、対応するHTTPメソッドの名前でクラスメソッドを実装できます。 定義されたメソッドを持たない要求を受信すると、 `405: Method not allowed` 応答が生成されます。
+クラスベースのビューは、 :class:`sanic.views.HTTPMethodView` のサブクラスでなければなりません。その後、対応するHTTPメソッドの名前でクラスメソッドを実装できます。定義されたメソッドを持たない要求を受信すると、 `405: Method not allowed` 応答が生成されます。
 
 .. column::
 

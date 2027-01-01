@@ -8,13 +8,13 @@ title: 工人管理器
 
 _本节的详细信息是为了更高级的用法，**无需** 开始。_
 
-管理人员的目的是在开发和生产环境之间建立连贯性和灵活性。 您是否打算运行单个工人或多个工人，无论是否使用自动重新加载： 体验是一样的。
+管理人员的目的是在开发和生产环境之间建立连贯性和灵活性。您是否打算运行单个工人或多个工人，无论是否使用自动重新加载： 体验是一样的。
 
 一般而言，它看起来像这样：
 
 ![](https://user-images.githubusercontent.com/1662669/178677618-3b4089c3-6c6a-4ecc-8d7a-7eba2a7f29b0.png)
 
-当你运行 Sanic 时，主要进程会实例化一个 `WorkerManager` 。 该经理负责运行一个或多个`WorkerProcess`。 通常有两种程序：
+当你运行 Sanic 时，主要进程会实例化一个 `WorkerManager` 。该经理负责运行一个或多个`WorkerProcess`。通常有两种程序：
 
 - 服务器进程和
 - 非服务器流程。
@@ -23,7 +23,7 @@ _本节的详细信息是为了更高级的用法，**无需** 开始。_
 
 ## Sanic 服务器如何启动进程
 
-Sanic 将使用 [spawn](https://docs.python.org/3/library/multiprocessing.html#contextsand-start-methods) 启动进程。 这意味着对于每个进程/工作者，您的应用程序的全局范围将在自己的线程上运行。 The practical impact of this that _if_ you do not run Sanic with the CLI, you will need to nest the execution code inside a block to make sure it only runs on `__main__`.
+Sanic 将使用 [spawn](https://docs.python.org/3/library/multiprocessing.html#contextsand-start-methods) 启动进程。这意味着对于每个进程/工作者，您的应用程序的全局范围将在自己的线程上运行。 The practical impact of this that _if_ you do not run Sanic with the CLI, you will need to nest the execution code inside a block to make sure it only runs on `__main__`.
 
 ```python
 if __name__ == "__main__":
@@ -44,7 +44,7 @@ The likely fix for this problem is nesting your Sanic run call inside of the `__
 
 ### 开始工作者
 
-所有工序_必须_在启动时发送确认信息。 这种情况发生在最严重的情况下，你作为开发者不需要做任何事情。 然而，如果一个或多个工人不发送`ack`消息，管理员将用状态码`1`退出， 或者工人进程在试图启动时抛出异常。 如果没有遇到例外情况，管理员将等待至多三十(30)秒的确认时间。
+所有工&#x5E8F;_&#x5FC5;&#x987B;_&#x5728;启动时发送确认信息。这种情况发生在最严重的情况下，你作为开发者不需要做任何事情。然而，如果一个或多个工人不发送`ack`消息，管理员将用状态码`1`退出， 或者工人进程在试图启动时抛出异常。如果没有遇到例外情况，管理员将等待至多三十(30)秒的确认时间。
 
 .. 列:
 
@@ -84,9 +84,9 @@ Sanic.start_method = "fork"
 
 ### 工人套装
 
-当您所有的工人在子进程中运行时，可能出现的问题会被创建：僵局。 当儿童进程停止运作时，就可能出现这种情况，但主要进程并不知道发生了这种情况。 因此，Sanic 服务器将在启动后自动向主进程发送一个 'ack' 消息 (以便确认)。
+当您所有的工人在子进程中运行时，可能出现的问题会被创建：僵局。当儿童进程停止运作时，就可能出现这种情况，但主要进程并不知道发生了这种情况。因此，Sanic 服务器将在启动后自动向主进程发送一个 'ack' 消息 (以便确认)。
 
-在22.9版本中，`ack`超时短暂，仅限`5s`。 在第22.12版中，超时时间延长到\`30秒'。 如果您的应用程序在30秒后关闭，可能需要手动增加此阈值。
+在22.9版本中，`ack`超时短暂，仅限`5s`。在第22.12版中，超时时间延长到\`30秒'。如果您的应用程序在30秒后关闭，可能需要手动增加此阈值。
 
 .. 列:
 
@@ -110,7 +110,7 @@ WorkerManager.THRESHOLD = 600
 
 默认情况下，当重启工人时，萨尼克会先拆除现有的进程，然后再开始一个新进程。
 
-如果您打算在生产中使用重启功能，那么您可能会有兴趣进行零下机刷新。 可以通过强迫读取器改变订单来实现这一点。 等待它到 [ack](#worker-ack), 然后拆除旧的进程。
+如果您打算在生产中使用重启功能，那么您可能会有兴趣进行零下机刷新。可以通过强迫读取器改变订单来实现这一点。 等待它到 [ack](#worker-ack), 然后拆除旧的进程。
 
 .. 列:
 
@@ -130,11 +130,11 @@ _在 v22.12中添加_
 
 ## 使用工人流程之间的共享环境
 
-Python 提供了几种方法用于[交换对象](https://docs.python.org/3/library/multiprocessing.html#exchanging-objects-between en-processes)、 [synchronizing](https://docs.python.org/3/library/multiprocessing.html#synization-between process)和[sharing state](https://docs.python.org/3/library/multiprocessing.html#sharing-state-honen-processes) 之间的流程。 这通常涉及来自`multiprocessing` 和 `ctypes` 模块的对象。
+Python 提供了几种方法用于[交换对象](https://docs.python.org/3/library/multiprocessing.html#exchanging-objects-between en-processes)、 [synchronizing](https://docs.python.org/3/library/multiprocessing.html#synization-between process)和[sharing state](https://docs.python.org/3/library/multiprocessing.html#sharing-state-honen-processes) 之间的流程。这通常涉及来自`multiprocessing` 和 `ctypes` 模块的对象。
 
-如果你熟悉这些对象以及如何与它们合作， 你会很乐意知道， Sanic 提供了一个 API 用于在你的工序之间分享这些物体。 如果你不熟悉， 鼓励您阅读以上链接的 Python 文档，然后尝试一些示例，然后执行共享环境。
+如果你熟悉这些对象以及如何与它们合作， 你会很乐意知道， Sanic 提供了一个 API 用于在你的工序之间分享这些物体。如果你不熟悉， 鼓励您阅读以上链接的 Python 文档，然后尝试一些示例，然后执行共享环境。
 
-类似于[应用程序上下文](../basics/app.md#application-context)允许应用程序在应用程序整个生命周期内与 `app 共享状态。 tx`, 共享上下文为上述特殊对象提供了相同的内容。 此上下文可用于 `app.shared_ctx` 并且应该**ONLY** 用于共享用于此目的的物体。
+类似于[应用程序上下文](../basics/app.md#application-context)允许应用程序在应用程序整个生命周期内与 `app 共享状态。 tx`, 共享上下文为上述特殊对象提供了相同的内容。此上下文可用于 `app.shared_ctx` 并且应该**ONLY** 用于共享用于此目的的物体。
 
 `shared_ctx`将：
 
@@ -143,7 +143,7 @@ Python 提供了几种方法用于[交换对象](https://docs.python.org/3/libra
 - _NOT_ 共享状态到非工序中
 - **仅** 服务器工人之间由同一管理器管理的共享状态
 
-将不恰当对象附加到 "shared_ctx" 可能会导致警告，而不是错误。 您应该小心不要意外添加一个不安全的对象到 "shared_ctx" ，因为它可能无法正常工作。 如果你因为其中一个警告而在这里被指向，你可能会意外地在 "shared_ctx" 中使用不安全的物体。
+将不恰当对象附加到 "shared_ctx" 可能会导致警告，而不是错误。您应该小心不要意外添加一个不安全的对象到 "shared_ctx" ，因为它可能无法正常工作。如果你因为其中一个警告而在这里被指向，你可能会意外地在 "shared_ctx" 中使用不安全的物体。
 
 .. 列:
 
@@ -186,7 +186,7 @@ async def 处理器(请求):
 
 ## 访问多声道器
 
-应用程序实例可以访问一个对象，它能够提供与经理和其他工人进程互动的权限。 此对象被附加为 `app.multiplexer` 属性，但它更容易被其别名访问：`app.m`。
+应用程序实例可以访问一个对象，它能够提供与经理和其他工人进程互动的权限。此对象被附加为 `app.multiplexer` 属性，但它更容易被其别名访问：`app.m`。
 
 .. 列:
 
@@ -297,7 +297,7 @@ async def print_state(request: Request):
 
 ## 检查员
 
-Sanic 有能力在 CLI 中暴露`multiplexer` 的状态和功能。 目前，这需要在 CLI 命令上运行与运行中的 Sanic 实例相同的机器。 默认情况下，检查员被禁用。
+Sanic 有能力在 CLI 中暴露`multiplexer` 的状态和功能。目前，这需要在 CLI 命令上运行与运行中的 Sanic 实例相同的机器。默认情况下，检查员被禁用。
 
 .. 列:
 
@@ -343,7 +343,7 @@ app.config.INSPECTOR_PORT = 6457
 
 ## 运行自定义进程
 
-若要在 Sanic 上运行一个管理下的自定义进程，您必须创建一个可调用。 如果这个进程是打算长期运行的，那么它就应该用一个`SIGINT`或`SIGTERM`的信号来处理一个关机呼叫。
+若要在 Sanic 上运行一个管理下的自定义进程，您必须创建一个可调用。如果这个进程是打算长期运行的，那么它就应该用一个`SIGINT`或`SIGTERM`的信号来处理一个关机呼叫。
 
 .. 列:
 
@@ -412,11 +412,11 @@ async def ready(app: Sanic, _):
 
 ### 跟踪或未跟踪的进程
 
-Sanic 将从盒子中追踪所有进程的状态。 这意味着您可以从 [multiplexer](./manager.md#access-to-the-multiplexer) 对象或 [Inspector](./manager.md#inspector)访问过程状态。
+Sanic 将从盒子中追踪所有进程的状态。这意味着您可以从 [multiplexer](./manager.md#access-to-the-multiplexer) 对象或 [Inspector](./manager.md#inspector)访问过程状态。
 
 See [worker state](./manager.md#worker-state) for more information.
 
-有时运行并非长期运行的背景进程是有益的。 你运行一次，直到完成，然后他们退出。 完成后，它们将处于`FAILED`或`COMPLETED`状态。
+有时运行并非长期运行的背景进程是有益的。你运行一次，直到完成，然后他们退出。完成后，它们将处于`FAILED`或`COMPLETED`状态。
 
 .. 列:
 
@@ -443,7 +443,7 @@ _添加于 v23.12_
 
 ### 可重新启动自定义进程
 
-临时性的自定义进程将\*\*总是可以重启。 这意味着自动重启将按预期进行。 然而，如果你想要能够_手动_重新启动一个过程，但它不会被自动重新加载器重新启动？
+临时性的自定义进程将\*\*总是可以重启。这意味着自动重启将按预期进行。然而，如果你想要能&#x591F;_&#x624B;&#x52A8;_&#x91CD;新启动一个过程，但它不会被自动重新加载器重新启动？
 
 .. 列:
 
@@ -487,7 +487,7 @@ _添加于 v23.12_
 
 ### 飞行过程管理
 
-自定义进程通常在 `main_process_ready` 监听器中添加。 然而，有时候您想要在应用程序启动后添加一个过程。 例如，您可能想要从请求处理器中添加一个过程。 多路程序提供了这样做的方法。
+自定义进程通常在 `main_process_ready` 监听器中添加。然而，有时候您想要在应用程序启动后添加一个过程。例如，您可能想要从请求处理器中添加一个过程。多路程序提供了这样做的方法。
 
 .. 列:
 
@@ -540,7 +540,7 @@ if __name__ == "__main__":
 
 ## 声学和多处理器
 
-Sanic大量使用 [`multiprocessing` 模块](https://docs.python.org/3/library/multiprocessing.html) 来管理工人过程。 您通常应该避免低级别使用此模块(例如设置起始方法)，因为它可能会干扰Sanic的功能。
+Sanic大量使用 [`multiprocessing` 模块](https://docs.python.org/3/library/multiprocessing.html) 来管理工人过程。您通常应该避免低级别使用此模块(例如设置起始方法)，因为它可能会干扰Sanic的功能。
 
 ### 在 Python 中启动方法
 
@@ -550,13 +550,13 @@ Sanic大量使用 [`multiprocessing` 模块](https://docs.python.org/3/library/m
 - `spawn`
 - `forkserver`
 
-"fork" 和 "forkserver" 方法仅在 Unix 系统上可用，而"spawn" 是Windows上唯一可用的方法。 在您可以选择的 Unix 系统中，`fork` 通常是默认系统方法。
+"fork" 和 "forkserver" 方法仅在 Unix 系统上可用，而"spawn" 是Windows上唯一可用的方法。在您可以选择的 Unix 系统中，`fork` 通常是默认系统方法。
 
-鼓励您阅读[Python文档](https://docs.python.org/3/library/multiprocessing.html#contextsand-start-methods)，了解更多关于这些方法之间差异的信息。 然而，重要的是`fork`基本上将父过程的整个记忆复制到子过程中。 而`spawn`会创建一个新的流程，然后将应用程序加载到该流程中。 This is the reason why you need to nest your Sanic `run` call inside of the `__name__ == "__main__"` block if you are not using the CLI.
+鼓励您阅读[Python文档](https://docs.python.org/3/library/multiprocessing.html#contextsand-start-methods)，了解更多关于这些方法之间差异的信息。然而，重要的是`fork`基本上将父过程的整个记忆复制到子过程中。 而`spawn`会创建一个新的流程，然后将应用程序加载到该流程中。 This is the reason why you need to nest your Sanic `run` call inside of the `__name__ == "__main__"` block if you are not using the CLI.
 
 ### 智能和启动方法
 
-默认情况下，Sanic会尝试使用 `spawn` 作为起始方法。 这是因为它是Windows上唯一可用的方法，它是Unix系统上最安全的方法。
+默认情况下，Sanic会尝试使用 `spawn` 作为起始方法。这是因为它是Windows上唯一可用的方法，它是Unix系统上最安全的方法。
 
 .. 列:
 
@@ -582,7 +582,7 @@ Sanic.start_method = "fork"
 运行时错误：请求了开始方法“spawn”，但“fork”已经设置。
 ```
 
-如果是，这意味着你在应用程序中的某个地方试图设置与萨尼克试图做什么相冲突的起始方法。 您有几个选项来解决这个问题：
+如果是，这意味着你在应用程序中的某个地方试图设置与萨尼克试图做什么相冲突的起始方法。您有几个选项来解决这个问题：
 
 .. 列:
 
@@ -632,7 +632,7 @@ multiprocessing.set_start_method("spawn")
 ```
 ````
 
-在这些选项中，您应该尽早在应用程序中运行此代码。 根据具体的场景，您可能需要合并一些选项。
+在这些选项中，您应该尽早在应用程序中运行此代码。根据具体的场景，您可能需要合并一些选项。
 
 .. 注：
 

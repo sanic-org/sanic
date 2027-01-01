@@ -71,7 +71,7 @@ app.add_route(FooBar.as_view(), "/foobar")
 
 ## 定义视图 (Defining a view)
 
-一个基于类的视图应继承自  :class:`sanic.views.HTTPMethodView`. 然后，您可以实现与相应HTTP方法同名的类方法。 如果接收到的方法未定义的请求，将生成`405: Method not allowed`的响应。
+一个基于类的视图应继承自  :class:`sanic.views.HTTPMethodView`. 然后，您可以实现与相应HTTP方法同名的类方法。如果接收到的方法未定义的请求，将生成`405: Method not allowed`的响应。
 
 .. column::
 
@@ -141,7 +141,7 @@ app.add_route(NameView.as_view(), "/<name>")
 
 ## 装饰器（Decorators）
 
-正如在[装饰部分](../best-practices/decorators.md)中所讨论的那样，您常常需要通过装饰器添加功能到端点。 对于基于类的视图（CBV），有两种选择：
+正如在[装饰部分](../best-practices/decorators.md)中所讨论的那样，您常常需要通过装饰器添加功能到端点。对于基于类的视图（CBV），有两种选择：
 
 1. 应用于视图中的**所有**HTTP方法
 2. 分别应用于视图中的各个HTTP方法

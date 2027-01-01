@@ -53,8 +53,8 @@ class UserProfile:
 
 ### `@openapi.definition`
 
-`@openapi.definition`装饰器允许您同时在路径上定义操作的所有部分。 它是一个
-装饰器，它具有与其他装饰者相同的创建操作定义的能力。 使用
+`@openapi.definition`装饰器允许您同时在路径上定义操作的所有部分。它是一个
+装饰器，它具有与其他装饰者相同的创建操作定义的能力。使用
 多个特定字段的装饰符或单个装饰符是你开发者的样式选择。
 
 字段有意允许接受多种类型，使您最容易定义您的操作。
@@ -92,7 +92,7 @@ class UserProfile:
 
 .. 列:
 
-- 更多例子见下文。 以下装饰符的任何值都可以在对应的
+- 更多例子见下文。以下装饰符的任何值都可以在对应的
   关键字参数中使用。\*
 
 ## 场地特定装饰
@@ -465,7 +465,7 @@ openapi.exclude(bp=some_bluprint)
 ```
 ````
 
-不要忘记使用 add_security_scheme\` 。 更多详细信息请访问 [security](./security.md)。
+不要忘记使用 add_security_scheme\` 。更多详细信息请访问 [security](./security.md)。
 \`\`
 
 ## 与 Pydantic集成

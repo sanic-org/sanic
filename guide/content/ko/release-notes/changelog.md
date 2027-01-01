@@ -244,7 +244,7 @@ _Due to circumstances at the time, v.23.9 was skipped._
 ### Improved Documentation
 
 - [#2741](https://github.com/sanic-org/sanic/pull/2741) Better documentation examples about running Sanic
-  From that list, the items to highlight in the release notes:
+From that list, the items to highlight in the release notes:
 
 ## Version 23.3.0
 

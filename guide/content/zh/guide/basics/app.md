@@ -28,7 +28,7 @@ app = Sanic("MyHelloWorldApp")
 
 ## 应用上下文(Application context)
 
-大多数应用程序都需要跨代码库的不同部分共享/重用数据或对象。 Sanic 帮助在应用程序实例上提供 `ctx` 对象。 它是开发者可以在应用程序整个生命周期中附加任何应存在的对象或数据的自由空间。
+大多数应用程序都需要跨代码库的不同部分共享/重用数据或对象。 Sanic 帮助在应用程序实例上提供 `ctx` 对象。它是开发者可以在应用程序整个生命周期中附加任何应存在的对象或数据的自由空间。
 
 .. column::
 
@@ -162,7 +162,7 @@ app.config.bad = "boo"
 
 文档中大多数案例都是在`server.py`的顶层（不是在一个函数中）实例化Sanic这个对象 :class:`sanic.app.Sanic`  这是非常简单的“hello world”风格应用程序的常见形式，但使用工厂模式往往具有更高的扩展性。
 
-"工厂" 只是一个函数返回你想要使用的对象的实例。 这允许您抽象对象的实例化, 但也可能使它更容易隔离应用程序实例。
+"工厂" 只是一个函数返回你想要使用的对象的实例。这允许您抽象对象的实例化, 但也可能使它更容易隔离应用程序实例。
 
 .. column::
 
@@ -427,8 +427,8 @@ sanic.app.Sanic[sanic.config.Config, types.SimpleNamespace]
 
 它指的是两种一般类型：
 
-1. 第一个是配置对象的类型。 它默认为 :class: `sanic.config.Config`，但可以是它的任何子类。
-2. 第二种是应用程序上下文的类型。 它默认了 [`SimpleNamespace()`](https://docs.python.org/3/library/types.html#types.SimpleNamespace)，但上面显示的 **任何对象** 。
+1. 第一个是配置对象的类型。它默认为 :class: `sanic.config.Config`，但可以是它的任何子类。
+2. 第二种是应用程序上下文的类型。它默认了 [`SimpleNamespace()`](https://docs.python.org/3/library/types.html#types.SimpleNamespace)，但上面显示的 **任何对象** 。
 
 让我们看看如何改变类型的一些例子。
 
@@ -544,7 +544,7 @@ _添加于 v23.6_
 
 ### 自定义request请求
 
-Sanic还允许您自定义请求对象的类型。 如果您想向请求对象添加自定义属性，或者能够访问具有类型的应用程序实例的自定义属性，这将非常有用。
+Sanic还允许您自定义请求对象的类型。如果您想向请求对象添加自定义属性，或者能够访问具有类型的应用程序实例的自定义属性，这将非常有用。
 
 Sanic 请求实例的正确、默认类型是：
 
@@ -557,8 +557,8 @@ sanic.request.Request[
 
 它指的是两种一般类型：
 
-1. 第一个是应用程序实例的类型。 默认为`sanic.app.Sanic[sanic.config.Config、types.SimpleNamespace]`，但可以是这个分类中的任何一个子类。
-2. 第二种是请求上下文的类型。 默认为`types.SimpleNamespace`，但可以是如上所示 [自定义请求](#custom-requests) 中的**任何对象**。
+1. 第一个是应用程序实例的类型。默认为`sanic.app.Sanic[sanic.config.Config、types.SimpleNamespace]`，但可以是这个分类中的任何一个子类。
+2. 第二种是请求上下文的类型。默认为`types.SimpleNamespace`，但可以是如上所示 [自定义请求](#custom-requests) 中的**任何对象**。
 
 让我们看看如何改变类型的一些例子。
 

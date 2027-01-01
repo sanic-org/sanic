@@ -1,8 +1,8 @@
 # 代理配置 (Proxy configuration)
 
-当您使用反向代理服务器（例如nginx）时，`request.ip` 的值将包含代理的IP地址，通常是 `127.0.0.1`。 几乎在所有情况下，这都不是您所期望得到的结果。
+当您使用反向代理服务器（例如nginx）时，`request.ip` 的值将包含代理的IP地址，通常是 `127.0.0.1`。几乎在所有情况下，这都不是您所期望得到的结果。
 
-Sanic 可以配置为使用代理头信息来确定真实的客户端IP地址，该地址可通过 `request.remote_addr` 获取。 如果有提供的话，完整的外部URL也会从头字段中构建出来。
+Sanic 可以配置为使用代理头信息来确定真实的客户端IP地址，该地址可通过 `request.remote_addr` 获取。如果有提供的话，完整的外部URL也会从头字段中构建出来。
 
 .. tip:: 注意一下
 
@@ -32,7 +32,7 @@ app.config.PROXIES_COUNT = 2
 
 ## 转发头(Forwarded header)
 
-为了使用“Forwarded”头信息，您应该将 `app.config.FORWARDED_SECRET` 设置为可信代理服务器所知的一个值。 这个密钥用于安全地识别特定的代理服务器。
+为了使用“Forwarded”头信息，您应该将 `app.config.FORWARDED_SECRET` 设置为可信代理服务器所知的一个值。这个密钥用于安全地识别特定的代理服务器。
 
 如果没有设置密钥，Sanic会忽略任何没有密钥的秘密元素，甚至不会解析该头信息。
 
@@ -48,7 +48,7 @@ app.config.PROXIES_COUNT = 2
 
 ### X-Forwarded-For
 
-此头信息通常包含经过每一层代理的IP地址链。 设置 PROXIES_COUNT 告诉Sanic应深入到哪一层以获取实际的客户端IP地址。 这个值应等于链中IP地址预期的数量。
+此头信息通常包含经过每一层代理的IP地址链。设置 PROXIES_COUNT 告诉Sanic应深入到哪一层以获取实际的客户端IP地址。这个值应等于链中IP地址预期的数量。
 
 ### Other X-headers
 

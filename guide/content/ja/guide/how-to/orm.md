@@ -2,10 +2,9 @@
 
 > どのように私はSanicでSQLAlchemyを使用しますか?
 
-すべてのORMツールはSanicで使用できますが、非同期ORMツールはSanicパフォーマンスに影響を与えます。
-サポートする Orm パッケージがいくつかあります
+すべてのORMツールはSanicで使用できますが、非同期ORMツールはSanicパフォーマンスに影響を与えます。サポートする Orm パッケージがいくつかあります
 
-現在、Python の `async`/`await` キーワードをサポートするORMがたくさんあります。 いくつかの可能な選択肢には：
+現在、Python の `async`/`await` キーワードをサポートするORMがたくさんあります。いくつかの可能な選択肢には：
 
 - [Mayim](https://ahopkins.github.io/mayim/)
 - [SQLAlchemy 1.4](https://docs.sqlalchemy.org/ja/14/changelog/changelog_14.html)
@@ -15,7 +14,7 @@ Sanicアプリケーションへの統合はかなり簡単です:
 
 ## Mayim
 
-Mayimはformat@@0(https://ahopkins.github.io/mayim/guide/extensions.html#sanic)と一緒に出荷します。 確かに拡張機能なしで Mayim を実行することは可能ですが、すべての format@@0(https://sanic )を処理するために推奨されています。 ev/ja/guide/basics/listeners.html) and [dependency injections](https://sanic.dev/en/plugins/sanic-ext/injection.html)
+Mayimはformat@@0(https://ahopkins.github.io/mayim/guide/extensions.html#sanic)と一緒に出荷します。確かに拡張機能なしで Mayim を実行することは可能ですが、すべての format@@0(https://sanic )を処理するために推奨されています。 ev/ja/guide/basics/listeners.html) and [dependency injections](https://sanic.dev/en/plugins/sanic-ext/injection.html)
 
 .. 列::
 
@@ -168,7 +167,7 @@ curl 'http://127.0.0.1:8000'
 
 ## SQLAlchemy
 
-[SQLAlchemy 1.4](https://docs.sqlalchemy.org/en/14/changelog/changelog_14.html) が `asyncio` のネイティブサポートを追加したため、Sanic は SQLAlchemy でうまく動作します。 この機能はまだ SQLAlchemy プロジェクトで _beta_ とみなされていることに注意してください。
+[SQLAlchemy 1.4](https://docs.sqlalchemy.org/en/14/changelog/changelog_14.html) が `asyncio` のネイティブサポートを追加したため、Sanic は SQLAlchemy でうまく動作します。この機能はまだ SQLAlchemy プロジェクトで _beta_ とみなされていることに注意してください。
 
 .. 列::
 

@@ -1,6 +1,6 @@
 # 自定义 CLI 命令
 
-使用 [CLI](../running/running.md#running-via-command)运行Sanic服务器的Sanic船。 有时，您可能需要提高CLI来运行您自己的自定义命令。 命令使用以下基本模式：
+使用 [CLI](../running/running.md#running-via-command)运行Sanic服务器的Sanic船。有时，您可能需要提高CLI来运行您自己的自定义命令。命令使用以下基本模式：
 
 ```sh
 sanic path.to:app exec <command> [--arg=value]
@@ -36,7 +36,7 @@ sanic path.to:app exec hello --name=Adam
 ```
 ````
 
-命令处理程序可以是同步或异步的。 处理程序可以接受任何一些关键词参数，这些参数将从CLI传递。
+命令处理程序可以是同步或异步的。处理程序可以接受任何一些关键词参数，这些参数将从CLI传递。
 
 .. 列:
 

@@ -1,6 +1,6 @@
 # カスタムCLIコマンド
 
-Sanic serverを実行するために、 [CLI](../running/running.md#running-via-command) が付いています。 場合によっては、独自のコマンドを実行するためにCLIを強化する必要があるかもしれません。 コマンドは以下の基本パターンを使用して呼び出されます。
+Sanic serverを実行するために、 [CLI](../running/running.md#running-via-command) が付いています。場合によっては、独自のコマンドを実行するためにCLIを強化する必要があるかもしれません。コマンドは以下の基本パターンを使用して呼び出されます。
 
 ```sh
 sanic path.to:app exec <command> [--arg=value]
@@ -36,7 +36,7 @@ sanic path.to:app exec hello --name=Adam
 ```
 ````
 
-コマンドハンドラは同期または非同期のどちらでも構いません。 ハンドラは、CLI から渡される任意の数のキーワード引数を受け入れることができます。
+コマンドハンドラは同期または非同期のどちらでも構いません。ハンドラは、CLI から渡される任意の数のキーワード引数を受け入れることができます。
 
 .. 列::
 
@@ -64,4 +64,4 @@ sanic path.to:app exec greet --name=Adam
 This feature is still in **BETA** and may change in future versions. There is no type coercion or validation on the arguments passed in from the CLI, and the CLI will ignore any return values from the command handler. Future enhancements and changes are likely.
 ```
 
-_V24.12_に追加しました
+_V24.1&#x32;_&#x306B;追加しました

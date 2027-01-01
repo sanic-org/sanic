@@ -2,9 +2,9 @@
 
 ## 使用 Sanic 异常
 
-有时，你只需要告诉Sanic停止执行处理程序并发送状态代码回复。 你可以为此举出一个 'SanicException' ，萨尼克将为你做其他事情。
+有时，你只需要告诉Sanic停止执行处理程序并发送状态代码回复。你可以为此举出一个 'SanicException' ，萨尼克将为你做其他事情。
 
-您可以通过一个可选的 `status_code` 参数。 默认情况下，一个 SanicException 将返回一个内部服务器错误500。
+您可以通过一个可选的 `status_code` 参数。默认情况下，一个 SanicException 将返回一个内部服务器错误500。
 
 ```python
 从 sanic.exception 导入SanicException
@@ -14,7 +14,7 @@ async def no_no(request):
         raising SanicException("出了错", status_code=501)
 ```
 
-Sanic提供了一些标准例外情况。 他们将自动在您的响应中提取适当的 HTTP 状态代码。 [请参阅API参考](https://sanic.readthedocs.io/enage/sanic/api_reference.html#module-sanic.exceptions) 了解更多详情。
+Sanic提供了一些标准例外情况。他们将自动在您的响应中提取适当的 HTTP 状态代码。[请参阅API参考](https://sanic.readthedocs.io/enage/sanic/api_reference.html#module-sanic.exceptions) 了解更多详情。
 
 .. 列:
 
@@ -46,7 +46,7 @@ async def login(request):
 
 ## 异常属性
 
-所有萨尼克例外情况都源于“SanicException”。 该类具有几个属性，可以帮助开发者始终如一地报告他们在应用程序中的异常情况。
+所有萨尼克例外情况都源于“SanicException”。该类具有几个属性，可以帮助开发者始终如一地报告他们在应用程序中的异常情况。
 
 - `message`
 - `status_code`
@@ -201,7 +201,7 @@ raising SanicException(..., context={"foo": "bar"})
 
 ## 处理
 
-通过渲染错误页自动处理异常，所以在许多情况下您不需要自己处理。 然而，如果你想要更多地控制在提出异常时做什么，你可以自己实现一个处理程序。
+通过渲染错误页自动处理异常，所以在许多情况下您不需要自己处理。然而，如果你想要更多地控制在提出异常时做什么，你可以自己实现一个处理程序。
 
 Sanic为此提供了一个装饰器，它不仅适用于Sanic标准例外情况，而且**任何**你的应用程序可能丢弃的例外情况。
 
@@ -258,7 +258,7 @@ app.error_handler.add(Exception, server_error_handler)
 
 ## 内置错误处理
 
-有三种异常模式的神秘船只：HTML、JSON和文本。 你可以在下面的[回退处理程序](#回退处理程序)部分看到他们的例子。
+有三种异常模式的神秘船只：HTML、JSON和文本。你可以在下面的[回退处理程序](#回退处理程序)部分看到他们的例子。
 
 .. 列:
 
@@ -280,7 +280,7 @@ async def handler(request):
 
 ## 自定义错误处理
 
-在某些情况下，您可能想要将一些更多的错误处理功能添加到默认提供的功能。 在这种情况下，你可以将亚类Sanic的默认错误处理程序作为这样：
+在某些情况下，您可能想要将一些更多的错误处理功能添加到默认提供的功能。在这种情况下，你可以将亚类Sanic的默认错误处理程序作为这样：
 
 ```python
 from sanic.handlers import ErrorHandler
@@ -308,7 +308,7 @@ Sanic带有三个回退异常处理器：
 
 这些处理程序根据您的应用程序是否处于[调试模式](../running/development.md)来提供不同的详细程度。
 
-默认情况下，Sanic将处于“自动”模式， 这意味着它将使用传入的请求和潜在的匹配处理程序来选择适当的响应格式。 例如，在浏览器中，它应该始终提供一个 HTML 错误页面。 当使用curl时，您可能会看到JSON或纯文本。
+默认情况下，Sanic将处于“自动”模式， 这意味着它将使用传入的请求和潜在的匹配处理程序来选择适当的响应格式。例如，在浏览器中，它应该始终提供一个 HTML 错误页面。当使用curl时，您可能会看到JSON或纯文本。
 
 ### HTML
 
@@ -509,11 +509,11 @@ _添加于 v21.12_
 
 两者之间有什么区别，何时决定使用？
 
-- `extran` - 对象本身将**永远不**发送到生产客户端。 它仅供内部使用。 它可以用于什么？
+- `extran` - 对象本身将**永远不**发送到生产客户端。它仅供内部使用。它可以用于什么？
   - 正在生成一个动态错误消息 (我们将在一分钟后看到)
   - 为记录器提供运行时间详情
   - 调试信息(在开发模式中，它会提供)
-- `context` - 此对象总是\*\*总是发送给生产客户。 一般用来提供关于所发生情况的更多细节。 它可以用于什么？
+- `context` - 此对象总是\*\*总是发送给生产客户。一般用来提供关于所发生情况的更多细节。它可以用于什么？
   - 在 `BadRequest` 验证问题上提供替代值
   - 回答您的客户有帮助的详细信息来打开支持工单
   - 显示当前登录用户信息等状态信息
@@ -533,7 +533,7 @@ class TeapotError(SanicException):
 raising TeapotError(extranti={"name": "Adam"})
 ```
 
-新功能允许将 `extran`meta 传递给异常实例。 这可能与上面的例子一样对将动态数据传递到电文文本中特别有用。 这个“额外”信息对象 **将在 `PRODUCTION` 模式下被抑制** ，但将以`DevelopMENT` 模式显示。
+新功能允许将 `extran`meta 传递给异常实例。 这可能与上面的例子一样对将动态数据传递到电文文本中特别有用。这个“额外”信息对象 **将在 `PRODUCTION` 模式下被抑制** ，但将以`DevelopMENT` 模式显示。
 
 .. 列:
 
@@ -553,13 +553,13 @@ raising TeapotError(extranti={"name": "Adam"})
 
 ### 附加“context”到错误消息
 
-还可以用`context`的参数来提出无声异常，将预定的信息传递给用户关于所发生事件的信息。 这在创建微型服务或旨在以 JSON 格式传递错误消息的 API 时特别有用。 在这种情况下，我们想要围绕例外的某些上下文，而不仅仅是一个可解析的错误信息来返回客户端。
+还可以用`context`的参数来提出无声异常，将预定的信息传递给用户关于所发生事件的信息。这在创建微型服务或旨在以 JSON 格式传递错误消息的 API 时特别有用。在这种情况下，我们想要围绕例外的某些上下文，而不仅仅是一个可解析的错误信息来返回客户端。
 
 ```python
 raised TeapotError(context={"foot": "bar"})
 ```
 
-这是**我们想要**总是错误传递的信息(当它可用时)。 以下是它应该看起来的样子：
+这是**我们想要**总是错误传递的信息(当它可用时)。以下是它应该看起来的样子：
 
 .. 列:
 
@@ -619,7 +619,7 @@ raised TeapotError(context={"foot": "bar"})
 
 ## 错误报告
 
-Sanic 有一个 [signal](../advanced/signals.md#内置信号)，允许您绑定到异常报告过程。 如果您想要向 Sentry 或 Rollbar等第三方服务发送异常信息，这是有用的。 这可以通过附加错误报告处理程序来方便地完成，如下所示：
+Sanic 有一个 [signal](../advanced/signals.md#内置信号)，允许您绑定到异常报告过程。如果您想要向 Sentry 或 Rollbar等第三方服务发送异常信息，这是有用的。这可以通过附加错误报告处理程序来方便地完成，如下所示：
 
 ```python
 @app.report_exception

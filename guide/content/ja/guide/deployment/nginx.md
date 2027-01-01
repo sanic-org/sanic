@@ -10,7 +10,7 @@ TLS と HTTP/2 は、このようなプロキシでも容易に実装されて�
 
 Sanicアプリは127.0.0でローカルでのみ動作するように設定しています。 :8001, 一方、
 Nginx のインストールは、ドメインの example.com 上のパブリック インターネット
-にサービスを提供する責任があります。 スタティックファイルは最大
+にサービスを提供する責任があります。スタティックファイルは最大
 パフォーマンスのためにNginxによって提供されます。
 
 ## プロキシされたサニックアプリ
@@ -40,13 +40,13 @@ SANIC_FORWARDED_SECRET=_hostname sanic proxied_example --port 8001
 ```
 
 Sanic config `FORWARDED_SECRET`を用意して、リモートアドレスから
-取得するプロキシを特定します。 ローカルホスト名の前にある `_` に注意してください。
+取得するプロキシを特定します。ローカルホスト名の前にある `_` に注意してください。
 This gives basic protection against users spoofing these headers and faking
 their IP addresses and more.
 
 ## SSL 証明書
 
-Certbotをインストールし、すべてのドメインの証明書を取得してください。 これは、指定されたドメイン名を制御することを確認するために、しばらくの間、ポート80上で独自のWebサーバーを起動します。
+Certbotをインストールし、すべてのドメインの証明書を取得してください。これは、指定されたドメイン名を制御することを確認するために、しばらくの間、ポート80上で独自のWebサーバーを起動します。
 
 ```bash
 certbot -d example.com -d www.example.com
@@ -127,7 +127,7 @@ map $remote_addr $for_addr {
 }
 ```
 
-変更を有効にするためにNginxを起動または再起動します。 例えば、
+変更を有効にするためにNginxを起動または再起動します。例えば、
 
 ```bash
 systemctl restart nginx

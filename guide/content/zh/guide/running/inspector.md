@@ -1,8 +1,8 @@
 # 检查员
 
-Sanic 检查员是Sanic Server的一个特征。 在使用内置的 [工人经理] (./manager.md) 运行 Sanic 时，它是唯一可用的。
+Sanic 检查员是Sanic Server的一个特征。在使用内置的 [工人经理] (./manager.md) 运行 Sanic 时，它是唯一可用的。
 
-这是一个 HTTP 应用程序_可选_在您的应用程序后台运行，允许您与运行中的应用程序的实例进行交互。
+这是一个 HTTP 应用程&#x5E8F;_&#x53EF;&#x9009;_&#x5728;您的应用程序后台运行，允许您与运行中的应用程序的实例进行交互。
 
 .. tip:: INFO
 
@@ -12,7 +12,7 @@ Sanic 检查员是Sanic Server的一个特征。 在使用内置的 [工人经�
 
 ## 正在开始
 
-检查员默认是禁用的。 要启用它，您有两个选项。
+检查员默认是禁用的。要启用它，您有两个选项。
 
 .. 列:
 
@@ -119,7 +119,7 @@ app = Sanic("测试应用", spector_class=MyInspector, spector=True)
 - CLI: `sanic inspection <method_name>`
 - HTTP: `POST /<method_name>`
 
-必须指出，新方法接受的参数来自你打算如何使用命令。 例如，上面的“something”方法接受所有基于位置和关键字的参数。
+必须指出，新方法接受的参数来自你打算如何使用命令。例如，上面的“something”方法接受所有基于位置和关键字的参数。
 
 .. 列:
 

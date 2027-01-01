@@ -6,7 +6,7 @@ title: サニックエクステンション - Custom
 
 独自の拡張機能を作成することは可能です。
 
-バージョン 22.9 は `Extend.register` [method](#extension-preregistration) を追加しました。 これにより、アプリケーションにカスタムの拡張機能を追加することが非常に簡単になります。
+バージョン 22.9 は `Extend.register` [method](#extension-preregistration) を追加しました。これにより、アプリケーションにカスタムの拡張機能を追加することが非常に簡単になります。
 
 ## 拡張機能の解剖学
 
@@ -89,4 +89,4 @@ Extend.register(MyCustomExtension())
 ```
 ````
 
-_v22.9_に追加されました
+_v22.&#x39;_&#x306B;追加されました

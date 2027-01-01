@@ -2,10 +2,9 @@
 
 > 如何使用 SQLAlchemy 和 Sanic ？
 
-所有ORM工具都可以使用 Sanic 但非异步的 ORM 工具对Sanic 性能产生影响。
-有一些或者软件包支持
+所有ORM工具都可以使用 Sanic 但非异步的 ORM 工具对Sanic 性能产生影响。有一些或者软件包支持
 
-目前有许多ORM支持Python的“async`/`await\`”关键字。 一些可能的选项包括：
+目前有许多ORM支持Python的“async`/`await\`”关键字。一些可能的选项包括：
 
 - [Mayim](https://ahopkins.github.io/mayim/)
 - [SQLAlchemy 1.4](https://docs.sqlalchemy.org/en/14/changelog/changelog_14.html)
@@ -15,7 +14,7 @@
 
 ## 马伊姆
 
-Mayim船上有[Sanic Extensions的扩展](https://ahopkins.github.io/mayim/guide/extensions.html#sanic)，这使得开始萨尼克变得非常简单。 当然可以在没有扩展的情况下运行Mayim，但是建议它处理所有的[生命周期事件](https://sanic)。 ev/en/guide/basics/listeners.html)和[依赖注入](https://sanic.dev/en/plugins/sanic-ext/injection.html)。
+Mayim船上有[Sanic Extensions的扩展](https://ahopkins.github.io/mayim/guide/extensions.html#sanic)，这使得开始萨尼克变得非常简单。当然可以在没有扩展的情况下运行Mayim，但是建议它处理所有的[生命周期事件](https://sanic)。 ev/en/guide/basics/listeners.html)和[依赖注入](https://sanic.dev/en/plugins/sanic-ext/injection.html)。
 
 .. 列:
 
@@ -168,7 +167,7 @@ curl 'http://127.0.0.1:8000'
 
 ## SQLAlchemy
 
-因为[SQLAlchemy 1.4](https://docs.sqlalchemy.org/en/14/changelog/changelog_14.html)添加了本机支持`asyncio`, Sanic最终可以与 SQLAlchemy 进行很好的工作。 请注意，SQLAlchemy项目仍然认为此功能是_测试版_。
+因为[SQLAlchemy 1.4](https://docs.sqlalchemy.org/en/14/changelog/changelog_14.html)添加了本机支持`asyncio`, Sanic最终可以与 SQLAlchemy 进行很好的工作。请注意，SQLAlchemy项目仍然认为此功能&#x662F;_&#x6D4B;试版_。
 
 .. 列:
 

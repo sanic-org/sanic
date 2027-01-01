@@ -2,9 +2,9 @@
 
 查看 API 文档： [sanic.request](/api/sanic.request)
 
-:class: `sanic.request.Request` 实例的参数中包含大量有用的信息。 详情请参阅[API 文档](https://sanic.readthedocs.io/)。
+:class: `sanic.request.Request` 实例的参数中包含大量有用的信息。详情请参阅[API 文档](https://sanic.readthedocs.io/)。
 
-As we saw in the section on [handlers](./handlers.md), the first argument in a route handler is usually the :class:`sanic.request.Request` object. 因为Sanic是一个异步框架，处理器将在一个 [`asyncio.Task`](https://docs.python.org/3/library/asyncio-task.html#asyncio.Task) 内运行，并由事件循环（event loop）调度。 这意味着处理器将在一个隔离的上下文中执行，并且请求对象（Rquest）将是该处理器任务所独有的。
+As we saw in the section on [handlers](./handlers.md), the first argument in a route handler is usually the :class:`sanic.request.Request` object. 因为Sanic是一个异步框架，处理器将在一个 [`asyncio.Task`](https://docs.python.org/3/library/asyncio-task.html#asyncio.Task) 内运行，并由事件循环（event loop）调度。这意味着处理器将在一个隔离的上下文中执行，并且请求对象（Rquest）将是该处理器任务所独有的。
 
 .. column::
 
@@ -181,15 +181,15 @@ File(type='application/octet-stream', body=b'hello\n', name='TEST')
 
 ### 请求上下文内容
 
-request.ctx 对象是存储请求相关信息的地方。 它仅在请求的生命周期内存在，并且是针对该请求独一无二的。
+request.ctx 对象是存储请求相关信息的地方。它仅在请求的生命周期内存在，并且是针对该请求独一无二的。
 
-这与app.ctx对象形成了对比，后者是在所有请求间共享的。 务必注意不要混淆它们！
+这与app.ctx对象形成了对比，后者是在所有请求间共享的。务必注意不要混淆它们！
 
 默认情况下，request.ctx对象是一个SimpleNamespace对象，允许您在其上设置任意属性。 Sanic不会对此对象做任何用途，因此您可以自由地按照需要使用它，无需担心名称冲突问题。
 
 ### 典型应用场景
 
-这常常用来存储像认证用户详细信息这样的项目。 稍后我们会更多地进入 [middleware](./medileware.md)，但这是一个简单的例子。
+这常常用来存储像认证用户详细信息这样的项目。稍后我们会更多地进入 [middleware](./medileware.md)，但这是一个简单的例子。
 
 ```python
 @app.on_request
@@ -203,7 +203,7 @@ async def hi_my_name_is(request):
     return text(f"Hi, my name is {request.ctx.user.name}")
 ```
 
-如您所见，`request.ctx`对象是一个很好的位置，用于存储您需要在多个处理器中访问的信息，从而使您的代码更加遵循DRY原则（Don't Repeat Yourself），也更易于维护。 但是，正如我们在中间件章节中将要学习的那样，您还可以使用它来存储在一个中间件中产生的信息，这些信息将在另一个中间件中使用。
+如您所见，`request.ctx`对象是一个很好的位置，用于存储您需要在多个处理器中访问的信息，从而使您的代码更加遵循DRY原则（Don't Repeat Yourself），也更易于维护。但是，正如我们在中间件章节中将要学习的那样，您还可以使用它来存储在一个中间件中产生的信息，这些信息将在另一个中间件中使用。
 
 ### 连接上下文(Connection context)
 
@@ -291,9 +291,9 @@ async def handler(request: CustomRequest):
 
 ### 自定义请求上下文（Custom Request Context）
 
-默认情况下，请求上下文(`request.ctx`) 是一个[`Simpenamespace`](https://docs.python.org/3/library/types.html#types.SimpleNamespace) 对象，允许您在它上设置任意属性。 尽管在整个应用程序中重用这一逻辑非常有助于提高效率，但在开发过程中可能会遇到困难，因为IDE无法知道有哪些可用的属性。
+默认情况下，请求上下文(`request.ctx`) 是一个[`Simpenamespace`](https://docs.python.org/3/library/types.html#types.SimpleNamespace) 对象，允许您在它上设置任意属性。尽管在整个应用程序中重用这一逻辑非常有助于提高效率，但在开发过程中可能会遇到困难，因为IDE无法知道有哪些可用的属性。
 
-为了解决这个问题，您可以创建一个自定义请求上下文对象，以替代默认的`SimpleNamespace`。 这样您可以在上下文对象中添加类型提示，并使其在您的IDE中可用。
+为了解决这个问题，您可以创建一个自定义请求上下文对象，以替代默认的`SimpleNamespace`。这样您可以在上下文对象中添加类型提示，并使其在您的IDE中可用。
 
 .. column::
 
@@ -365,7 +365,7 @@ async def tag_handler(request, *, tag):
 
 ### 典型的使用情况
 
-在大多数情况下，您将想使用 `request.args` 对象来访问查询参数。 它是解析后的查询字符串，存储为一个字典。
+在大多数情况下，您将想使用 `request.args` 对象来访问查询参数。它是解析后的查询字符串，存储为一个字典。
 
 迄今为止，这是最常见的模式。
 
@@ -390,9 +390,9 @@ async def search(request):
 
 ### 解析查询字符串
 
-然而，在某些情况下，您可能希望以原始字符串形式或元组列表形式访问查询字符串。 为此，您可以使用`request.query_string` 和 `request.query_args` 属性。
+然而，在某些情况下，您可能希望以原始字符串形式或元组列表形式访问查询字符串。为此，您可以使用`request.query_string` 和 `request.query_args` 属性。
 
-此外还应注意，HTTP协议允许单个键拥有多个值。 虽然`request.args`看起来像一个常规字典，但实际上它是一种特殊类型，允许单个键对应多个值。 您可以通过`request.args.getlist()`方法来访问这些多个值。
+此外还应注意，HTTP协议允许单个键拥有多个值。虽然`request.args`看起来像一个常规字典，但实际上它是一种特殊类型，允许单个键对应多个值。您可以通过`request.args.getlist()`方法来访问这些多个值。
 
 - `request.query_string` - 原始查询字符串
 - `request.query_args` - 解析成元组的查询字符串
@@ -432,9 +432,9 @@ key1=val1&key2=val2&key1=val3
 
 ## 获取当前请求对象
 
-有时您可能会发现在应用程序中的某个位置无法直接访问当前请求， 比如在日志格式化时。 此时，您可以使用Request.get_current()来获取当前请求（如果需要的话）。
+有时您可能会发现在应用程序中的某个位置无法直接访问当前请求，比如在日志格式化时。此时，您可以使用Request.get_current()来获取当前请求（如果需要的话）。
 
-请记住，请求对象只限于运行处理器的那个单独的 [`asyncio.Task`](https://docs.python.org/3/library/asyncio-task.html#asyncio.Task) 内。 如果您不在那个任务中，就不会存在请求对象。
+请记住，请求对象只限于运行处理器的那个单独的 [`asyncio.Task`](https://docs.python.org/3/library/asyncio-task.html#asyncio.Task) 内。如果您不在那个任务中，就不会存在请求对象。
 
 ```python
 import logging

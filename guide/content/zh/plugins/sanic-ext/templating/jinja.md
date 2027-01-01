@@ -12,7 +12,7 @@ Sanic 扩展可以轻松地帮助您将模板整合到您的路由处理器中�
 
 [如果你不熟悉如何创建模板，请先阅读Jinja 文档](https://jinja.palletsprojects.com/en/3.1.x/)。
 
-Sanic 扩展如果安装在您的环境中，它将自动为您设置并加载Jinja。 因此，您需要做的唯一设置是安装 Jinja：
+Sanic 扩展如果安装在您的环境中，它将自动为您设置并加载Jinja。因此，您需要做的唯一设置是安装 Jinja：
 
 ```
 pip install Jinja2

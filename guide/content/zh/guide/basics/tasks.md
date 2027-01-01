@@ -6,7 +6,7 @@ title: 背景任务
 
 ## 创建任务(Creating Tasks)
 
-在异步 Python 中，常常希望能够方便地使用任务[tasks](https://docs.python.org/3/library/asyncio-task.html#asyncio.create_task)。 Sanic 提供了一种便捷的方法，可以将任务添加到当前**正在运行**的循环中， 类似于 `asyncio.create_task`。 若要在“App”循环启动前添加任务，请参阅下一节内容。
+在异步 Python 中，常常希望能够方便地使用任务[tasks](https://docs.python.org/3/library/asyncio-task.html#asyncio.create_task)。 Sanic 提供了一种便捷的方法，可以将任务添加到当前**正在运行**的循环中，类似于 `asyncio.create_task`。若要在“App”循环启动前添加任务，请参阅下一节内容。
 
 ```python
 async def notify_server_started_after_five_seconds():
@@ -72,9 +72,9 @@ The `add_task` method returns the created `asyncio.Task` object, allowing you to
 
 ## 在 `app.run` 之前添加任务
 
-在应用运行之前（即在调用 app.run 之前），可以添加后台任务。 建议在这种情况下不要传递协程对象（即通过调用异步可调用函数创建的对象），而是仅传递可调用函数，Sanic 会在**每个工作进程**中自行创建协程对象。 请注意，这样添加的任务会在每个工作进程内以 `before_server_start `任务的形式运行，而不是在主进程中运行。 这一点具有特定的影响，请参阅该问题下的[这条评论](https://github.com/sanic-org/sanic/issues/2139#issuecomment-868993668) 在 [issue](https://github.com/sanic-org/sanic/issues/2139) 以获取更多细节。
+在应用运行之前（即在调用 app.run 之前），可以添加后台任务。建议在这种情况下不要传递协程对象（即通过调用异步可调用函数创建的对象），而是仅传递可调用函数，Sanic 会在**每个工作进程**中自行创建协程对象。请注意，这样添加的任务会在每个工作进程内以 `before_server_start `任务的形式运行，而不是在主进程中运行。这一点具有特定的影响，请参阅该问题下的[这条评论](https://github.com/sanic-org/sanic/issues/2139#issuecomment-868993668) 在 [issue](https://github.com/sanic-org/sanic/issues/2139) 以获取更多细节。
 
-若要在主进程中添加任务，请考虑使用装饰器  [`@app.main_process_start`](./listeners.md) 来添加任务。 请注意，直到这些任务完成，工作进程才开始启动。
+若要在主进程中添加任务，请考虑使用装饰器  [`@app.main_process_start`](./listeners.md) 来添加任务。请注意，直到这些任务完成，工作进程才开始启动。
 
 .. column::
 

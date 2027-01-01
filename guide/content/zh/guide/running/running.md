@@ -4,7 +4,7 @@ title: 正在运行 Sanic
 
 # 正在运行 Sanic
 
-Sanic船上有自己的网络服务器。 在大多数情况下，这是最好的部署方法。 此外，您还可以将 Sanic 部署为 ASGI 应用，并且将其绑定到 ASGI-able Web 服务器。
+Sanic船上有自己的网络服务器。在大多数情况下，这是最好的部署方法。此外，您还可以将 Sanic 部署为 ASGI 应用，并且将其绑定到 ASGI-able Web 服务器。
 
 ## Sanic 服务器
 
@@ -14,7 +14,7 @@ Sanic船上有自己的网络服务器。 在大多数情况下，这是最好�
 sanic path.to.server:app
 ```
 
-在这个示例中，已指示Sanic寻找一个名为 `path.to.server` 的 python 模块。 在该模块中，它将寻找一个叫做`app`的全球变量，它应该是`Sanic(...)`的实例。
+在这个示例中，已指示Sanic寻找一个名为 `path.to.server` 的 python 模块。在该模块中，它将寻找一个叫做`app`的全球变量，它应该是`Sanic(...)`的实例。
 
 ```python
 # ./path/to/server.py
@@ -27,7 +27,7 @@ async def handler(request):
     return json({"foo": "bar"})
 ```
 
-你也可以下拉到[较低级别的 API](#low-level-apprun)来调用 `app.run` 作为脚本。 然而，如果您选择此选项，您应该比较舒适地处理可能因“多处理”而产生的问题。
+你也可以下拉到[较低级别的 API](#low-level-apprun)来调用 `app.run` 作为脚本。然而，如果您选择此选项，您应该比较舒适地处理可能因“多处理”而产生的问题。
 
 ### A. 工 人
 
@@ -47,7 +47,7 @@ sanic server:app --host=0.0.0.0 --port=1337 --workers=4
 ```
 ````
 
-Sanic将自动旋转多个进程和它们之间的路由流量。 我们推荐像您现有的处理器一样多的工人。
+Sanic将自动旋转多个进程和它们之间的路由流量。我们推荐像您现有的处理器一样多的工人。
 
 .. 列:
 
@@ -65,7 +65,7 @@ sanic server:app --host=0.0.0.0 --port=1337 --fast
 ```
 ````
 
-在第22.9版中，Sanic引入了一个新的工人经理，以便在开发服务机和生产服务机之间提供更大的一致性和灵活性。 阅读[关于经理](./manager.md)了解更多有关工人的详情。
+在第22.9版中，Sanic引入了一个新的工人经理，以便在开发服务机和生产服务机之间提供更大的一致性和灵活性。阅读[关于经理](./manager.md)了解更多有关工人的详情。
 
 .. 列:
 
@@ -207,7 +207,7 @@ python -m sanic server.app --host=0.0.0.0 --port=1337 --workers=4
 
 #### 使用一个工厂。
 
-一个非常常见的解决办法是开发你的应用程序_不是_作为一个全局变量，而是使用出厂模式。 在这个上下文中，"factory" 是指返回一个 `Sanic(...)` 实例的函数。
+一个非常常见的解决办法是开发你的应用程&#x5E8F;_&#x4E0D;&#x662F;_&#x4F5C;为一个全局变量，而是使用出厂模式。在这个上下文中，"factory" 是指返回一个 `Sanic(...)` 实例的函数。
 
 .. 列:
 
@@ -320,19 +320,19 @@ elif __name__ == "__main__":
 |                 **debug**                 |     `False`     | 启用调试输出 (慢速服务器)。                                                     |
 |                  **ssl**                  |       `无`       | SSLContext for SSL 加密 (s)。                                          |
 |                  **sock**                 |       `无`       | Socket 让服务器接受连接。                                                                       |
-|                **Workers**                |       `1`       | 要生成的工序数量。 无法快速使用。                                                                      |
-|                   **循环**                  |       `无`       | 一个异步兼容的事件循环。 如果没有具体说明，Sanic将创建自己的事件循环。                                                 |
+|                **Workers**                |       `1`       | 要生成的工序数量。无法快速使用。                                                                       |
+|                   **循环**                  |       `无`       | 一个异步兼容的事件循环。如果没有具体说明，Sanic将创建自己的事件循环。                                                  |
 |                **protocol**               |  `HttpProtocol` | asyncio.protocol的子类。                                                   |
 |                   **版本**                  | `HTTPVERSION_1` | 要使用的 HTTP 版本 (`HTTP.VERSION_1` 或 `HTTP.VERSION_3`). |
 |    **access_log**    |      `True`     | 启用处理请求的日志 (大大减慢服务器)。                                                |
 |    **auto_reload**   |       `无`       | 启用源目录自动重新加载。                                                                           |
 |    **reload_dir**    |       `无`       | 自动读取加载器应该监视的目录路径或路径列表。                                                                 |
-| **noisy_exceptions** |       `无`       | 是否设置全局噪音异常。 没有表示离开为默认值。                                                                |
+| **noisy_exceptions** |       `无`       | 是否设置全局噪音异常。没有表示离开为默认值。                                                                 |
 |                  **motd**                 |      `True`     | 是否显示启动消息。                                                                              |
 |   **motd_display**   |       `无`       | 在启动消息中显示额外的密钥/值信息                                                                      |
-|                  **fast**                 |     `False`     | 是否最大化工人工序。  无法与工人一起使用。                                                                 |
-|                  **详细化**                  |       `0`       | 日志的详细级别。 最大值为 2。                                                                       |
-|      **自动_tls**      |     `False`     | 是否为本地开发自动创建TLS证书。 不是生产的。                                                               |
+|                  **fast**                 |     `False`     | 是否最大化工人工序。无法与工人一起使用。                                                                   |
+|                  **详细化**                  |       `0`       | 日志的详细级别。最大值为 2。                                                                        |
+|      **自动_tls**      |     `False`     | 是否为本地开发自动创建TLS证书。不是生产的。                                                                |
 |                  **单独处理**                 |     `False`     | 是否在一个过程中运行 Sanic。                                                                      |
 
 .. 列:
@@ -507,7 +507,7 @@ _添加于 v25.12_
 
 ### HTTP/3
 
-Sanic 服务器使用 [aioquic](https://github.com/aiortc/aioquic) 提供 HTTP/3 支持。 此 \*\*must \*\* 安装后才能使用 HTTP/3：
+Sanic 服务器使用 [aioquic](https://github.com/aiortc/aioquic) 提供 HTTP/3 支持。此 \*\*must \*\* 安装后才能使用 HTTP/3：
 
 ```sh
 pip install sanic aioquic
@@ -539,7 +539,7 @@ app.run(version=3)
 ```
 ````
 
-要同时运行 HTTP/3 和 HTTP/1.1 服务器，您可以使用 v22.3 中引入的 [应用程序多服务器](../../release-notes/2022/v22.3.md#application-multi-serve)。 这将自动添加一个 [Alt-Svc](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ Alt-Svc) 头到您的 HTTP/1.1 请求让客户端知道它也是可用的 HTTP/3。
+要同时运行 HTTP/3 和 HTTP/1.1 服务器，您可以使用 v22.3 中引入的 [应用程序多服务器](../../release-notes/2022/v22.3.md#application-multi-serve)。这将自动添加一个 [Alt-Svc](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ Alt-Svc) 头到您的 HTTP/1.1 请求让客户端知道它也是可用的 HTTP/3。
 
 .. 列:
 
@@ -563,13 +563,13 @@ Sanic.serve()
 ```
 ````
 
-因为HTTP 3 需要 TLS，您不能在没有TLS 证书的情况下启动 HTTP/3 服务器。 您应该[自己设置它](../how-to/tls.md) 或者在 `DEBUG` 模式下使用 `mkcert` 。 目前，HTTP/3 的自动TLS设置与 `trustme` 不兼容。 更多详细信息请访问 [development](./development.md)。
+因为HTTP 3 需要 TLS，您不能在没有TLS 证书的情况下启动 HTTP/3 服务器。您应该[自己设置它](../how-to/tls.md) 或者在 `DEBUG` 模式下使用 `mkcert` 。目前，HTTP/3 的自动TLS设置与 `trustme` 不兼容。更多详细信息请访问 [development](./development.md)。
 
 _添加于 v22.6_
 
 ## ASGI
 
-Sanic也是ASGI合规者。 这意味着您可以使用您喜欢的 ASGI web服务器来运行 Sanic。 ASGI的三个主要实施方式是： [Daphne](http://github.com/django/daphne)、 [Uvicorn](https://www.uvicorn.org/)和 [Hypercorn](https://pgjones.gitlab.io/hypercorn/index.html)。
+Sanic也是ASGI合规者。这意味着您可以使用您喜欢的 ASGI web服务器来运行 Sanic。 ASGI的三个主要实施方式是： [Daphne](http://github.com/django/daphne)、 [Uvicorn](https://www.uvicorn.org/)和 [Hypercorn](https://pgjones.gitlab.io/hypercorn/index.html)。
 
 .. 警告：:
 
@@ -589,8 +589,8 @@ uvicorn myapp:app
 
 使用ASGI时要注意的几件事：
 
-1. 当使用 Sanic 网络服务器时，websockets 将使用 `websockets` 软件包运行。 在 ASGI 模式下，没有必要使用这个软件包，因为websockets 是在 ASGI 服务器上管理的。
-2. ASGI 生命周期协议 <https://asgi.readthedocs.io/en/latest/specs/lifespan.html>，只支持两个服务器事件：启动和关机。 萨里语有四个：启动前、启动后、关闭前和关机。 因此，以ASGI模式， 启动和关闭事件将连续运行，而不是围绕服务器进程开始和结束(因为现在是由 ASGI 服务器控制的)。 因此，最好使用 `after _server_start` 和 `previ_server_stop` 。
+1. 当使用 Sanic 网络服务器时，websockets 将使用 `websockets` 软件包运行。在 ASGI 模式下，没有必要使用这个软件包，因为websockets 是在 ASGI 服务器上管理的。
+2. ASGI 生命周期协议 <https://asgi.readthedocs.io/en/latest/specs/lifespan.html>，只支持两个服务器事件：启动和关机。萨里语有四个：启动前、启动后、关闭前和关机。因此，以ASGI模式， 启动和关闭事件将连续运行，而不是围绕服务器进程开始和结束(因为现在是由 ASGI 服务器控制的)。因此，最好使用 `after _server_start` 和 `previ_server_stop` 。
 
 ### 特里奥文
 
@@ -602,9 +602,9 @@ Sanic在Trio上运行时有实验支持：
 
 ## 古尼科恩州
 
-[Gunicorn](http://gunicorn.org/) ("Green Unicorn") 是一个基于UNIX的操作系统的 WSGI HTTP 服务器。 这是一个基于 Ruby Unicorn项目的前叉工人模型。
+[Gunicorn](http://gunicorn.org/) ("Green Unicorn") 是一个基于UNIX的操作系统的 WSGI HTTP 服务器。这是一个基于 Ruby Unicorn项目的前叉工人模型。
 
-若要与 Gunicorn一起运行 Sanic 应用程序，您需要使用 [uvicorn]的适配器(https://www.uvicorn.org/)。 确保uvicorn已经安装并运行它与 `uvicorn.workers.UvicornWorker` for Gunicorn worker-class参数：
+若要与 Gunicorn一起运行 Sanic 应用程序，您需要使用 [uvicorn]的适配器(https://www.uvicorn.org/)。确保uvicorn已经安装并运行它与 `uvicorn.workers.UvicornWorker` for Gunicorn worker-class参数：
 
 ```sh
 gunicorn myapp:app --binding 0.0.0:1337 --worker-classuvicorn.workers.UvicornWorker

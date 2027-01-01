@@ -4,7 +4,7 @@ title: 神经扩展 - 依赖注入量
 
 # 依赖注入次数
 
-依赖注入是基于定义函数签名向路由处理程序添加参数的方法。 具体而言，它看了处理器中参数的 **类型注释** 。 这在一些情况下可能是有用的，例如：
+依赖注入是基于定义函数签名向路由处理程序添加参数的方法。具体而言，它看了处理器中参数的 **类型注释** 。这在一些情况下可能是有用的，例如：
 
 - 正在获取基于请求头的对象 (像当前会话用户)
 - 将某些对象重置为特定类型
@@ -125,11 +125,11 @@ Person(person_id=PersonID(person_id=123), name='noname', age=111)
 ```
 ````
 
-当一个 `constructor` 传递到 `ext.add_dependency` (就像在这个例子中那样)时，它将被调用。 如果没有，则将通过调用 `type` 来创建对象。 有几件重要的事情要注意到一个\`构造器'：
+当一个 `constructor` 传递到 `ext.add_dependency` (就像在这个例子中那样)时，它将被调用。如果没有，则将通过调用 `type` 来创建对象。有几件重要的事情要注意到一个\`构造器'：
 
-1. 一个位置的 `request: Request' 参数是 *通常的*。 请参阅“人员”。 获取上面的方法作为示例使用 `request`和 [arbitrary-constructors](#arbitry-constructors) 来使用不需要`request\` 的电报。
+1. 一个位置的 `request: Request' 参数是 *通常的*。请参阅“人员”。 获取上面的方法作为示例使用 `request`和 [arbitrary-constructors](#arbitry-constructors) 来使用不需要`request\` 的电报。
 2. 所有匹配的路径参数都作为关键字参数注入。
-3. 依赖关系可以被链和嵌套。 请注意在前一个示例中，`Person` 数据集如何有一个 `PersonID` ？ 这意味着`PersonID`将首先被调用，并且在调用 `Person.create` 时将该值添加到关键字参数中。
+3. 依赖关系可以被链和嵌套。请注意在前一个示例中，`Person` 数据集如何有一个 `PersonID` ？这意味着`PersonID`将首先被调用，并且在调用 `Person.create` 时将该值添加到关键字参数中。
 
 ## 任意构造器
 
@@ -245,7 +245,7 @@ $ curl localhost:8000/profile -X PATCH -d '{"name": "Alice", "birthday": "2000-0
 
 ## 注射服务
 
-创建数据库连接池并将其存储在`app.ctx`对象上是常见的模式。 这将使它们能够在您的整个应用程序中使用，这肯定是一种方便。 然而，一个缺点是你不再有一个要处理的打字对象。 您可以使用依赖注入来解决这个问题。 首先，我们将使用下级`add_dependency`来显示这个概念，就像我们在前面的例子中所使用的那样。 但是，可以更好地使用更高级别的 \`依赖' 方法。
+创建数据库连接池并将其存储在`app.ctx`对象上是常见的模式。这将使它们能够在您的整个应用程序中使用，这肯定是一种方便。然而，一个缺点是你不再有一个要处理的打字对象。您可以使用依赖注入来解决这个问题。首先，我们将使用下级`add_dependency`来显示这个概念，就像我们在前面的例子中所使用的那样。但是，可以更好地使用更高级别的 \`依赖' 方法。
 
 ### 使用 `add_dependency` 的较低级别 API
 
@@ -320,7 +320,7 @@ result
 
 ## 通用类型
 
-使用[通用类型](https://docs.python.org/3/library/typing.html#typing.Generic)时小心谨慎。 Sanic依赖注入的方式是匹配整个类型的定义。 因此，`Foo`与`Foo[str] `不同。 当尝试使用 [更高级别的 '依赖' 方法](#the-high-level-api-using-dependency)时，这可能特别棘手，因为这种类型被推断。
+使用[通用类型](https://docs.python.org/3/library/typing.html#typing.Generic)时小心谨慎。 Sanic依赖注入的方式是匹配整个类型的定义。因此，`Foo`与`Foo[str] `不同。当尝试使用 [更高级别的 '依赖' 方法](#the-high-level-api-using-dependency)时，这可能特别棘手，因为这种类型被推断。
 
 .. 列:
 

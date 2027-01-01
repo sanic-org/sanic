@@ -56,13 +56,13 @@ async def test(request):
 
 响应中的 cookie 可以像设置字典值一样设置，并且具有以下可用参数：
 
-- `path: str` - 指定该 cookie 适用的 URL 子集， 默认为 `/`。
-- `domain: str` - 指定 cookie 有效的域名 。 显式指定的域名必须始终以点号开始。
+- `path: str` - 指定该 cookie 适用的 URL 子集，默认为 `/`。
+- `domain: str` - 指定 cookie 有效的域名 。显式指定的域名必须始终以点号开始。
 - `max_age: int` - 表示 cookie 应该存活的时间（秒）。
-- `expires: datetime` - 指定 cookie 在客户端浏览器上过期的时间。 通常最好使用 `max_age`。
-- `secure: bool` - 表示该 cookie 是否仅通过 HTTPS 发送， 默认为 `True`。
+- `expires: datetime` - 指定 cookie 在客户端浏览器上过期的时间。通常最好使用 `max_age`。
+- `secure: bool` - 表示该 cookie 是否仅通过 HTTPS 发送，默认为 `True`。
 - `httponly: bool` - 表示是否禁止 JavaScript 读取该 cookie 。
-- `samesite: str` - 可选值包括 Lax、Strict 和 None， 默认为\`Lax'。
+- `samesite: str` - 可选值包括 Lax、Strict 和 None，默认为\`Lax'。
 - `comment: str` - 用于提供 cookie 的注释（元数据）。
 - `host_prefix: bool` - 指定是否为 cookie 添加 __Host- 前缀。
 - `secure_prefix: bool` - 指定是否为 cookie 添加 __Secure- 前缀。

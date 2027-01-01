@@ -1,6 +1,6 @@
 # 介绍(Introduction)
 
-Sanic 是 Python 3.10+ Web 服务器和网页框架，它写得更快。 它允许使用 Python3.5 中添加的 <code>async</code>/<code>await</code> 异步语法，这使得您的代码有效地避免阻塞从而达到提升响应速度的目的。
+Sanic 是 Python 3.10+ Web 服务器和网页框架，它写得更快。它允许使用 Python3.5 中添加的 <code>async</code>/<code>await</code> 异步语法，这使得您的代码有效地避免阻塞从而达到提升响应速度的目的。
 
 .. attrs::
 :class: introduction-table
@@ -62,10 +62,10 @@ Sanic 不仅仅是一个**框架（framework）**，更是一个**服务器（we
 
 ## 加入社区
 
-讨论的主要渠道是[社区论坛](https://community.sanicframework.org/)。 还有一个 [Discord 聊天室](https://discord.gg/RARQzAEMAA) 进行现场讨论和聊天。
+讨论的主要渠道是[社区论坛](https://community.sanicframework.org/)。还有一个 [Discord 聊天室](https://discord.gg/RARQzAEMAA) 进行现场讨论和聊天。
 
 Stackoverflow \`[sanic]' 标签由项目维护者[积极关注](https://stackoverflow.com/questions/tagged/sanic)。
 
 ## 贡献
 
-我们非常欢迎新的贡献者加入。 我们[有很清晰的issue标记对于那些想要快速上手的人](https://github.com/sanic-org/sanic/issues?q=is%3Aopen+is%3Aissue+label%3Abeginner)，欢迎[ 在社区上提问/回答/讨论](https://community.sanicframework.org/)。 请查看我们的[贡献指南](https://github.com/sanic-org/sanic/blob/master/CONTRIBUTING.rst)。
+我们非常欢迎新的贡献者加入。我们[有很清晰的issue标记对于那些想要快速上手的人](https://github.com/sanic-org/sanic/issues?q=is%3Aopen+is%3Aissue+label%3Abeginner)，欢迎[ 在社区上提问/回答/讨论](https://community.sanicframework.org/)。请查看我们的[贡献指南](https://github.com/sanic-org/sanic/blob/master/CONTRIBUTING.rst)。

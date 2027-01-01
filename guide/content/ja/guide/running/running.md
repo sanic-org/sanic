@@ -4,7 +4,7 @@ title: 実行中のサニック
 
 # 実行中のサニック
 
-Sanicは独自の内部Webサーバーを搭載しています。 ほとんどの状況では、これはデプロイに最適な方法です。 また、SanicをASGI対応のWebサーバーにバンドルされたASGIアプリとしてデプロイすることもできます。
+Sanicは独自の内部Webサーバーを搭載しています。ほとんどの状況では、これはデプロイに最適な方法です。また、SanicをASGI対応のWebサーバーにバンドルされたASGIアプリとしてデプロイすることもできます。
 
 ## Sanic Server
 
@@ -14,7 +14,7 @@ Sanicを走る主な方法は、付属の [CLI](#sanic-cli)を使うことです
 sanic path.to.server:app
 ```
 
-この例では、Sanicは`path.to.server`というPythonモジュールを探すように指示されています。 このモジュールの中では、`app`という名前のグローバル変数を探します。これは、`Sanic(...)`のインスタンスでなければなりません。
+この例では、Sanicは`path.to.server`というPythonモジュールを探すように指示されています。このモジュールの中では、`app`という名前のグローバル変数を探します。これは、`Sanic(...)`のインスタンスでなければなりません。
 
 ```python
 # ./path/to/server.py
@@ -27,7 +27,7 @@ async def handler(request: Request):
     return json({"foo": "bar"})
 ```
 
-`app.run` をスクリプトとして呼び出すには、format@@0(#low-level-apprun) にドロップダウンすることもできます。 ただし、このオプションを選択した場合は、 `multiprocessing` で発生する可能性のある問題をより快適に処理する必要があります。
+`app.run` をスクリプトとして呼び出すには、format@@0(#low-level-apprun) にドロップダウンすることもできます。ただし、このオプションを選択した場合は、 `multiprocessing` で発生する可能性のある問題をより快適に処理する必要があります。
 
 ### Worker
 
@@ -47,7 +47,7 @@ sanic server:app --host=0.0.0.0 --port=1337 --works=4
 ```
 ````
 
-Sanicは自動的に複数のプロセスとそれらの間のルートトラフィックを回します。 利用可能なプロセッサを持っている数だけの労働者をお勧めします。
+Sanicは自動的に複数のプロセスとそれらの間のルートトラフィックを回します。利用可能なプロセッサを持っている数だけの労働者をお勧めします。
 
 .. 列::
 
@@ -207,7 +207,7 @@ python -m sanic server.app --host=0.0.0.0 --port=1337 --works=4
 
 #### 工場の利用
 
-非常に一般的な解決策は、アプリケーションをグローバル変数としてではなく\*開発することですが、代わりにファクトリパターンを使用することです。 この文脈で、"factory"とは、`Sanic(...)`のインスタンスを返す関数を意味します。
+非常に一般的な解決策は、アプリケーションをグローバル変数としてではなく\*開発することですが、代わりにファクトリパターンを使用することです。この文脈で、"factory"とは、`Sanic(...)`のインスタンスを返す関数を意味します。
 
 .. 列::
 
@@ -320,19 +320,19 @@ elif __name__ == "__main__":
 |                 **debug**                 |      `False`     | デバッグ出力を有効にします(サーバーを遅くします)。                                |
 |                  **ssl**                  |       `なし`       | ワーカーの SSL 暗号化の SSLContext です。                                                |
 |                  **sock**                 |       `なし`       | サーバーが接続を受け入れるソケット。                                                           |
-|                 **works**                 |        `1`       | spawn するワーカープロセスの数。 高速では使用できません。                                             |
-|                  **ループ**                  |       `なし`       | 非同期互換イベントループ。 何も指定されていない場合、Sanic は独自のイベントループを作成します。                          |
+|                 **works**                 |        `1`       | spawn するワーカープロセスの数。高速では使用できません。                                              |
+|                  **ループ**                  |       `なし`       | 非同期互換イベントループ。何も指定されていない場合、Sanic は独自のイベントループを作成します。                           |
 |                **protocol**               |  `HttpProtocol`  | asyncio.protocolのサブクラス。                                      |
 |                 **バージョン**                 | `HTTP.VERSION_1` | 使用する HTTP バージョン (`HTTP.VERSION_1` または `HTTP.VERSION_3` )。 |
 |    **access_log**    |      `True`      | リクエスト処理時にログを有効にします（サーバーが大幅に遅くなります）。                                          |
 |    **auto_reload**   |       `なし`       | ソースディレクトリの自動リロードを有効にします。                                                     |
 |    **reload_dir**    |       `なし`       | 自動リローダーが監視すべきディレクトリへのパスまたはリスト。                                               |
-| **noisy_exceptions** |       `なし`       | 騒々しい例外をグローバルに設定するかどうか。 はいずれもデフォルトのままにします。                                    |
+| **noisy_exceptions** |       `なし`       | 騒々しい例外をグローバルに設定するかどうか。はいずれもデフォルトのままにします。                                     |
 |                  **motd**                 |      `True`      | 起動時のメッセージを表示するかどうかを設定します。                                                    |
 |   **motd_display**   |       `なし`       | スタートアップメッセージに表示する追加のキー/値情報を持つディクト                                            |
-|                  **fast**                 |      `False`     | ワーカープロセスを最大化するかどうか。  ワーカーでは使用できません。                                          |
-|               **verbosity**               |        `0`       | ログの詳細レベル。 最大は 2 です。                                                          |
-|     **auto_tls**     |      `False`     | ローカル開発用の TLS 証明書を自動作成するかどうか。 生産のためではありません。                                   |
+|                  **fast**                 |      `False`     | ワーカープロセスを最大化するかどうか。ワーカーでは使用できません。                                            |
+|               **verbosity**               |        `0`       | ログの詳細レベル。最大は 2 です。                                                           |
+|     **auto_tls**     |      `False`     | ローカル開発用の TLS 証明書を自動作成するかどうか。生産のためではありません。                                    |
 |  **single_process**  |      `False`     | 単一のプロセスでSanicを実行するかどうか。                                                      |
 
 .. 列::
@@ -437,7 +437,7 @@ sanic ./path/to/dir --simple -reload -reload-dir=./path/to/dir
 ```
 ````
 
-_V21.6_に追加されました
+_V21.&#x36;_&#x306B;追加されました
 
 ### デーモンモード
 
@@ -503,7 +503,7 @@ sanic status --pid=<PID>
 sanic status --pidfile=/var/run/sanic.pid
 ```
 
-_V25.12_に追加しました
+_V25.1&#x32;_&#x306B;追加しました
 
 ### HTTP/3
 
@@ -539,7 +539,7 @@ app.run(version=3)
 ```
 ````
 
-HTTP/3 と HTTP/1.1 の両方のサーバーを同時に実行するには、v22.3 で導入された [application multi-serve](../../release-notes/2022/v22.3.md#application-multi-serve) を使用します。 これにより自動的に [Alt-Svc](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Alt-Svc) ヘッダーがHTTP/1.1 リクエストに追加され、クライアントにHTTP/3 としても利用可能であることを知らせます。
+HTTP/3 と HTTP/1.1 の両方のサーバーを同時に実行するには、v22.3 で導入された [application multi-serve](../../release-notes/2022/v22.3.md#application-multi-serve) を使用します。これにより自動的に [Alt-Svc](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Alt-Svc) ヘッダーがHTTP/1.1 リクエストに追加され、クライアントにHTTP/3 としても利用可能であることを知らせます。
 
 .. 列::
 
@@ -563,13 +563,13 @@ Sanic.serve()
 ```
 ````
 
-HTTP/3 は TLS を必要とするため、TLS 証明書なしでは HTTP/3 サーバーを起動できません。 [set up yourself](../how-to/tls.md) または `DEBUG`モードの場合は`mkcert`を使用してください。 現在、HTTP/3 に対する自動的な TLS 設定は `trustme` と互換性がありません。 詳細は [development](./development.md) を参照してください。
+HTTP/3 は TLS を必要とするため、TLS 証明書なしでは HTTP/3 サーバーを起動できません。 [set up yourself](../how-to/tls.md) または `DEBUG`モードの場合は`mkcert`を使用してください。現在、HTTP/3 に対する自動的な TLS 設定は `trustme` と互換性がありません。詳細は [development](./development.md) を参照してください。
 
-_v22.6_に追加されました
+_v22.&#x36;_&#x306B;追加されました
 
 ## ASGI
 
-SanicもASGIに準拠しています。 つまり、ご希望のASGIウェブサーバーを使用してSanicを実行することができます。 ASGI の 3 つの主な実装は [Daphne](http://github.com/django/daphne), [Uvicorn](https://www.uvicorn.org/), および [Hypercorn](https://pgjones.gitlab.io/hypercorn/index.html) です。
+SanicもASGIに準拠しています。つまり、ご希望のASGIウェブサーバーを使用してSanicを実行することができます。 ASGI の 3 つの主な実装は [Daphne](http://github.com/django/daphne), [Uvicorn](https://www.uvicorn.org/), および [Hypercorn](https://pgjones.gitlab.io/hypercorn/index.html) です。
 
 .. 警告::
 
@@ -590,7 +590,7 @@ hypercorn myapp:app
 ASGIを使用する場合、いくつか注意すべきことがあります:
 
 1. Sanic ウェブサーバを使用する場合、websocketsは`websockets`パッケージを使用して実行されます。 ASGI モードでは、ウェブソケットは ASGI サーバで管理されるため、このパッケージは必要ありません。
-2. ASGIの寿命プロトコル <https://asgi.readthedocs.io/en/latest/specs/lifespan.html>は、起動とシャットダウンの2つのサーバーイベントのみをサポートしています。 Sanicは、起動前、起動後、シャットダウン前、シャットダウン後の4つを持っています。 したがって、ASGIモードで 起動イベントとシャットダウンイベントは連続して実行され、実際にはサーバープロセスの開始と終了の周りには実行されません(それ以降はASGIサーバーによって制御されます)。 ですから、`after_server_start` と `before_server_stop` を使うのがベストです。
+2. ASGIの寿命プロトコル <https://asgi.readthedocs.io/en/latest/specs/lifespan.html>は、起動とシャットダウンの2つのサーバーイベントのみをサポートしています。 Sanicは、起動前、起動後、シャットダウン前、シャットダウン後の4つを持っています。したがって、ASGIモードで 起動イベントとシャットダウンイベントは連続して実行され、実際にはサーバープロセスの開始と終了の周りには実行されません(それ以降はASGIサーバーによって制御されます)。ですから、`after_server_start` と `before_server_stop` を使うのがベストです。
 
 ### トリオ
 
@@ -602,7 +602,7 @@ hypercorn -k trio myapp:app
 
 ## グニコーン
 
-[Gunicorn](http://gunicorn.org/) ("Green Unicorn") は UNIX ベースのオペレーティングシステム用の WSGI HTTP Server です。 これは、RubyのUnicornプロジェクトから移植されたpre-forkワーカーモデルです。
+[Gunicorn](http://gunicorn.org/) ("Green Unicorn") は UNIX ベースのオペレーティングシステム用の WSGI HTTP Server です。これは、RubyのUnicornプロジェクトから移植されたpre-forkワーカーモデルです。
 
 SanicalアプリケーションをGunicornで実行するには、 [uvicorn](https://www.uvicorn.org/)のアダプターで使用する必要があります。 uvicornがインストールされていることを確認し、Gunicorn.worker.UvicornWorker\`でGunicornワーカークラスの引数を実行します:
 

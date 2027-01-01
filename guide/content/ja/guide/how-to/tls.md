@@ -129,7 +129,7 @@ app.run(host="0.0.0.0", port=8443, ssl=ssl)
 - `.cert` - 現在アクティブな証明書の情報とdict フィールド (dict)
 - `.server_name` - クライアントによって送信されたSNI（str、空かもしれない）
 
-すべての `conn_info` フィールドは接続ごとに存在し、時間の経過とともに多くのリクエストがあることに注意してください。 プロキシがサーバの前で使用されている場合、同じパイプでのこれらのリクエストは異なるユーザからのものでもあります。
+すべての `conn_info` フィールドは接続ごとに存在し、時間の経過とともに多くのリクエストがあることに注意してください。プロキシがサーバの前で使用されている場合、同じパイプでのこれらのリクエストは異なるユーザからのものでもあります。
 
 ## HTTPをHTTPSにリダイレクトし、証明書要求は引き続きHTTP経由で行われます
 
@@ -188,7 +188,7 @@ async def runner(app, app_server):
 
 ## ドメイン名の証明書を取得する
 
-format@@0(https://letsencrypt.org/)から無料で証明書を取得できます。 パッケージマネージャーから [certbot](https://certbot.eff.org/) をインストールし、証明書を要求します。
+format@@0(https://letsencrypt.org/)から無料で証明書を取得できます。パッケージマネージャーから [certbot](https://certbot.eff.org/) をインストールし、証明書を要求します。
 
 ```sh
 sudo certbot certonly --key-type ecdsa --preferred-chain "ISRG Root X1" -d example.com -d www.example.com
@@ -196,4 +196,4 @@ sudo certbot certonly --key-type ecdsa --preferred-chain "ISRG Root X1" -d examp
 
 複数のドメイン名は `-d` 引数によって追加されることができます。すべてが `/etc/letsencrypt/live/example` に保存される単一の証明書に格納されます。 ここにリストされている**最初のドメイン**に従って、om/\`。
 
-キータイプと優先チェーンオプションは、最小サイズの証明書ファイルを取得するために必要です。 サーバーをできるだけ速く動作させるために不可欠です。 このチェーンには、Let's Encryptがすべての主要なブラウザで新しいECチェーンを信頼するまで、1つのRSA証明書が含まれます。
+キータイプと優先チェーンオプションは、最小サイズの証明書ファイルを取得するために必要です。 サーバーをできるだけ速く動作させるために不可欠です。このチェーンには、Let's Encryptがすべての主要なブラウザで新しいECチェーンを信頼するまで、1つのRSA証明書が含まれます。

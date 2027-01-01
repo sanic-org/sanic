@@ -1,13 +1,13 @@
 # 响应(Response)
 
-所有 [handlers](./handlers.md) _通常_返回一个响应对象， [middleware](./midd) 可以选择是否返回一个响应对象。
+所有 [handlers](./handlers.md) _通&#x5E38;_&#x8FD4;回一个响应对象， [middleware](./midd) 可以选择是否返回一个响应对象。
 
 解释一下
 
 - 除非处理器是一个流式响应，即发送字节到客户端模式的流式路由，否则返回值必须是:class:`sanic.response.HTTPResponse`类的实例（要了解更多关于这一例外情况，请参[阅流式响应](../advanced/streaming.md#response-streaming)） 否则，您需要返回一个响应。
 - 如果中间件确实返回了一个响应对象，则会使用该响应对象代替处理器原本的行为（更多细节请参阅 [中间件](./middleware.md) 部分）。
 
-一个最基本的处理器可能如下所示。 使用 :class:`sanic.response.HTTPResponse` 类对象，您可以设置要返回给客户端的状态码、主体内容以及头部信息。
+一个最基本的处理器可能如下所示。使用 :class:`sanic.response.HTTPResponse` 类对象，您可以设置要返回给客户端的状态码、主体内容以及头部信息。
 
 ```python
 from sanic import HTTPResponse, Sanic
@@ -88,7 +88,7 @@ async def handler(request):
 ```
 ````
 
-默认情况下，Sanic 使用 [`ujson`](https://github.com/ultrajson/ultrajson) 作为其首选的 JSON 解析器。 如果`ujson`模块没有被安装，程序将会退回到使用标准库中的`json`模块。
+默认情况下，Sanic 使用 [`ujson`](https://github.com/ultrajson/ultrajson) 作为其首选的 JSON 解析器。如果`ujson`模块没有被安装，程序将会退回到使用标准库中的`json`模块。
 
 想要改变默认的json解析器，非常简单
 
@@ -128,7 +128,7 @@ async def handler(request):
 ```
 ````
 
-Sanic 将会检查该文件，并尝试猜测其 MIME 类型，然后为内容类型使用合适的值。 如果您愿意，也可以明确指定：
+Sanic 将会检查该文件，并尝试猜测其 MIME 类型，然后为内容类型使用合适的值。如果您愿意，也可以明确指定：
 
 ```python
 file("/path/to/whatever.png", mime_type="image/png")
@@ -230,7 +230,7 @@ async def handler(request):
 
 ## Default Status（默认状态码）
 
-响应默认的 HTTP 状态代码是 `200'。 如果您需要更改它，它可以通过在响应函数中传入指定的`status\`。
+响应默认的 HTTP 状态代码是 `200'。如果您需要更改它，它可以通过在响应函数中传入指定的`status\`。
 
 ```python
 @app.post("/")
@@ -241,7 +241,7 @@ async def create_new(request):
 
 ## Returning JSON data（返回json数据）
 
-从 v22.12 版本开始，当您使用 `sanic.json` 的便捷方法时，它将返回一个名为 :class:`sanic.response.types.JSONResponse` 的 `HTTPResponse` 子类。 此对象将提供多个便捷方法来修改常见的 JSON 正文。
+从 v22.12 版本开始，当您使用 `sanic.json` 的便捷方法时，它将返回一个名为 :class:`sanic.response.types.JSONResponse` 的 `HTTPResponse` 子类。此对象将提供多个便捷方法来修改常见的 JSON 正文。
 
 ```python
 from sanic import json

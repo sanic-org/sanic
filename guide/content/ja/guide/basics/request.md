@@ -2,9 +2,9 @@
 
 API ドキュメント: [sanic.request](/api/sanic.request) を参照してください。
 
-:class:`sanic.request.Request`インスタンスには、パラメータで入手可能な役立つ情報がたくさん含まれています。 詳細については、format@@0(https://sanic.readthedocs.io/)を参照してください。
+:class:`sanic.request.Request`インスタンスには、パラメータで入手可能な役立つ情報がたくさん含まれています。詳細については、format@@0(https://sanic.readthedocs.io/)を参照してください。
 
-[handlers](./handlers.md) のセクションで見たように、ルートハンドラの最初の引数は通常、 :class:の `sanic.request.Request` オブジェクトです。 Sanic は非同期フレームワークなので、ハンドラは[`asyncio.Task`](https://docs.python.org/3/library/asyncio-task.html#asyncio.Task)の中で実行され、イベントループによってスケジュールされます。 これは、ハンドラが分離されたコンテキストで実行され、リクエストオブジェクトはそのハンドラのタスクに固有であることを意味します。
+[handlers](./handlers.md) のセクションで見たように、ルートハンドラの最初の引数は通常、 :class:の `sanic.request.Request` オブジェクトです。 Sanic は非同期フレームワークなので、ハンドラは[`asyncio.Task`](https://docs.python.org/3/library/asyncio-task.html#asyncio.Task)の中で実行され、イベントループによってスケジュールされます。これは、ハンドラが分離されたコンテキストで実行され、リクエストオブジェクトはそのハンドラのタスクに固有であることを意味します。
 
 .. 列::
 
@@ -182,15 +182,15 @@ File(type='application/octet-stream', body=b'hello\n', name='TEST')
 
 ### コンテキストをリクエスト
 
-`request.ctx`オブジェクトは、リクエストに関して必要な情報を保存するためのプレイグラウンドです。 これはリクエストの期間のみ有効で、リクエストに固有のものです。
+`request.ctx`オブジェクトは、リクエストに関して必要な情報を保存するためのプレイグラウンドです。これはリクエストの期間のみ有効で、リクエストに固有のものです。
 
-これはすべてのリクエストで共有される `app.ctx` オブジェクトで解釈できます。 それらを混乱させないように注意してください!
+これはすべてのリクエストで共有される `app.ctx` オブジェクトで解釈できます。それらを混乱させないように注意してください!
 
 デフォルトでは `request.ctx` オブジェクトは `SimpleNamespace` オブジェクトで、任意の属性を設定できます。 Sanicはこのオブジェクトを何にも使用しないので、名前の衝突を心配することなく自由に使用できます。
 
 ### 典型的な使用例
 
-これは、認証されたユーザーの詳細などのアイテムを格納するためによく使用されます。 あとで [middleware](./middleware.md) に入りますが、ここに簡単な例があります。
+これは、認証されたユーザーの詳細などのアイテムを格納するためによく使用されます。あとで [middleware](./middleware.md) に入りますが、ここに簡単な例があります。
 
 ```python
 @app.on_request
@@ -204,7 +204,7 @@ async def hi_my_name_is(request):
     return text(f"Hi, my name is {request.ctx.user.name}")
 ```
 
-ご覧のとおり、 `request. tx`オブジェクトは、複数のハンドラにアクセスするために必要な情報を格納するのに最適な場所です。 しかし、format@@0(./middleware) で学びます。 d)を使用して、別のミドルウェアから情報を保存することもできます。
+ご覧のとおり、 `request. tx`オブジェクトは、複数のハンドラにアクセスするために必要な情報を格納するのに最適な場所です。しかし、format@@0(./middleware) で学びます。 d)を使用して、別のミドルウェアから情報を保存することもできます。
 
 ### 接続の内容
 
@@ -251,7 +251,7 @@ request.conn_info.ctx.foo=3
 
 ### カスタムリクエストオブジェクト
 
-[application customization](./app.md#custom-requests)で説明したように、リクエストオブジェクトに追加機能を追加するために、 :class:`sanic.request.Request` のサブクラスを作成できます。 これは、アプリケーションに固有の追加の属性やメソッドを追加する場合に便利です。
+[application customization](./app.md#custom-requests)で説明したように、リクエストオブジェクトに追加機能を追加するために、 :class:`sanic.request.Request` のサブクラスを作成できます。これは、アプリケーションに固有の追加の属性やメソッドを追加する場合に便利です。
 
 .. 列::
 
@@ -292,9 +292,9 @@ async def handler(request: CustomRequest):
 
 ### カスタムリクエストのコンテキスト
 
-デフォルトでは、リクエスト コンテキスト (`request.ctx`) は [`Simplenamespace`](https://docs.python.org/3/library/types.html#types.SimpleNamespace) オブジェクトで、任意の属性を設定できます。 これはアプリケーション全体でロジックを再利用するのに非常に役立ちます。 IDEで利用可能な属性がわからないため、開発経験では困難な場合があります。
+デフォルトでは、リクエスト コンテキスト (`request.ctx`) は [`Simplenamespace`](https://docs.python.org/3/library/types.html#types.SimpleNamespace) オブジェクトで、任意の属性を設定できます。これはアプリケーション全体でロジックを再利用するのに非常に役立ちます。 IDEで利用可能な属性がわからないため、開発経験では困難な場合があります。
 
-これを支援するために、デフォルトの `SimpleNamespace` の代わりに使用されるカスタムリクエストコンテキストオブジェクトを作成できます。 これにより、型ヒントをコンテキストオブジェクトに追加し、それらをIDEで使用できるようにできます。
+これを支援するために、デフォルトの `SimpleNamespace` の代わりに使用されるカスタムリクエストコンテキストオブジェクトを作成できます。これにより、型ヒントをコンテキストオブジェクトに追加し、それらをIDEで使用できるようにできます。
 
 .. 列::
 
@@ -330,7 +330,7 @@ class CustomContext:
 これはSanic poweruser 機能で、大きなコードベースでリクエストコンテキストオブジェクトを入力するのに非常に便利です。 それはもちろん必要ではありませんが、非常に役に立ちます。
 ```
 
-_V23.6_に追加されました
+_V23.&#x36;_&#x306B;追加されました
 
 ## パラメータ
 
@@ -366,7 +366,7 @@ async def tag_handler(request, *, tag):
 
 ### 典型的な使用例
 
-ほとんどの場合、`request.args` オブジェクトを使用してクエリパラメータにアクセスします。 これは解析されたクエリ文字列を辞書として使用します。
+ほとんどの場合、`request.args` オブジェクトを使用してクエリパラメータにアクセスします。これは解析されたクエリ文字列を辞書として使用します。
 
 これははるかに一般的なパターンです。
 
@@ -391,13 +391,13 @@ async def search(request):
 
 ### クエリ文字列の解析
 
-場合によっては、クエリ文字列に生の文字列またはタプルのリストとしてアクセスしたい場合があります。 これには、 `request.query_string` と `request.query_args` 属性を使用できます。
+場合によっては、クエリ文字列に生の文字列またはタプルのリストとしてアクセスしたい場合があります。これには、 `request.query_string` と `request.query_args` 属性を使用できます。
 
 また、HTTP は 1 つのキーに対して複数の値を許可することに注意する必要があります。 `request.args` は通常の辞書のように見えるかもしれませんが、実際には1つのキーに対して複数の値を与える特別な型です。 `request.args.getlist()`メソッドを使用することでアクセスできます。
 
 - `request.query_string` - 生クエリ文字列
 - `request.query_args` - タプルのリストとして解析されたクエリー文字列。
-- `request.args` - _special_辞書として解析されたクエリ文字列。
+- `request.args` - _specia&#x6C;_&#x8F9E;書として解析されたクエリ文字列。
   - `request.args.get()` - キーの最初の値を取得します (通常の辞書のように動作します)
   - `request.args.getlist()` - キーの値をすべて取得します
 
@@ -433,9 +433,9 @@ key1=val1&key2=val2&key1=val3
 
 ## 現在のリクエスト取得
 
-場合によっては、アプリケーション内の現在のリクエストにアクセスできない場所でアクセスする必要があることがあります。 典型的な例は、`logging`形式です。 `Request.get_current()`を使用して、現在のリクエストをフェッチすることができます (もしあれば)。
+場合によっては、アプリケーション内の現在のリクエストにアクセスできない場所でアクセスする必要があることがあります。典型的な例は、`logging`形式です。 `Request.get_current()`を使用して、現在のリクエストをフェッチすることができます (もしあれば)。
 
-リクエストオブジェクトは、ハンドラを実行している単一の[`asyncio.Task`](https://docs.python.org/3/library/asyncio-task.html#asyncio.Task)に制限されていることを覚えておいてください。 そのタスクに参加していない場合、リクエストオブジェクトはありません。
+リクエストオブジェクトは、ハンドラを実行している単一の[`asyncio.Task`](https://docs.python.org/3/library/asyncio-task.html#asyncio.Task)に制限されていることを覚えておいてください。そのタスクに参加していない場合、リクエストオブジェクトはありません。
 
 ```python
 import logging
@@ -473,4 +473,4 @@ app = Sanic("Example", log_config=LOGGING_CONFIG_DEFAULTS)
 
 この例では、すべてのアクセスログメッセージに `request.id` を追加しています。
 
-_v22.6_に追加されました
+_v22.&#x36;_&#x306B;追加されました

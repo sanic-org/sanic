@@ -34,7 +34,7 @@ app = Sanic("MyApp")
 - [http://localhost:8000/docs/redoc](http://localhost:8000/docs/redoc)
 - [http://localhost:8000/docs/swagger](http://localhost:8000/docs/swagger)
 
-签出[配置部分](../configuration.md) 以了解如何更改文档的路由。 您也可以关闭两个界面中的一个，并自定义界面，在`/docs`路由上可用。
+签出[配置部分](../configuration.md) 以了解如何更改文档的路由。您也可以关闭两个界面中的一个，并自定义界面，在`/docs`路由上可用。
 
 .. 列:
 

@@ -56,13 +56,13 @@ async def test(request):
 
 Response Cookieは辞書の値のように設定でき、次のパラメータを使用できます。
 
-- `path: str` - このクッキーが適用される URL のサブセット。 デフォルトは `/` です。
-- `domain: str` - クッキーが有効なドメインを指定します。 明示的に指定されたドメインは常にドットで始まる必要があります。
+- `path: str` - このクッキーが適用される URL のサブセット。デフォルトは `/` です。
+- `domain: str` - クッキーが有効なドメインを指定します。明示的に指定されたドメインは常にドットで始まる必要があります。
 - `max_age: int` - クッキーが生き残るべき秒数。
-- `expires: datetime` - クッキーがクライアントのブラウザで期限切れになる時間。 通常、max-age を代わりに使用する方が良いです。
-- `secure: bool` - HTTPS でのみクッキーを送信するかどうかを指定します。 デフォルトは `True` です。
+- `expires: datetime` - クッキーがクライアントのブラウザで期限切れになる時間。通常、max-age を代わりに使用する方が良いです。
+- `secure: bool` - HTTPS でのみクッキーを送信するかどうかを指定します。デフォルトは `True` です。
 - `httponly: bool` - クッキーをJavaScriptで読み取れないかどうかを指定します。
-- `samesite: str` - 利用可能な値: Lax, Strict, None。 デフォルトは `Lax` です。
+- `samesite: str` - 利用可能な値: Lax, Strict, None。デフォルトは `Lax` です。
 - `comment: str` - コメント (metadata)
 - `host_prefix: bool` - Cookieに`__Host-`プレフィックスを追加するかどうか。
 - `secure_prefix: bool` - Cookieに`__Secure-`プレフィックスを追加するかどうか。
